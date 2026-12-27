@@ -1,0 +1,41 @@
+{
+  "app": {
+    "title": "ModelRadar 桌面版",
+    "home": "ModelRadar 首页",
+    "version": "桌面版 · V0.1 基础阶段"
+  },
+  "language": {
+    "switchLabel": "切换界面语言"
+  },
+  "hero": {
+    "eyebrow": "让模型接入一目了然",
+    "titleLine1": "找到合适的模型。",
+    "titleLine2": "看清哪些真正免费。",
+    "description": "在一个 Windows 桌面应用中发现 AI 模型接入方式、了解使用限制，并管理自己的模型供应商连接。"
+  },
+  "runtime": {
+    "checking": "正在检查桌面运行环境…",
+    "connected": "桌面运行环境已连接",
+    "preview": "预览模式 — 请通过 Tauri 桌面应用启动以使用原生 IPC"
+  },
+  "features": {
+    "ariaLabel": "产品基础能力",
+    "discover": {
+      "title": "发现",
+      "description": "在统一目录中浏览 API、网页、试用和本地模型接入方式。"
+    },
+    "verify": {
+      "title": "核验",
+      "description": "查看来源证据、使用资格、额度限制和最近核验时间。"
+    },
+    "switch": {
+      "title": "切换",
+      "description": "配置自己的模型供应商，并按需选择模型。"
+    },
+    "status": "基础能力建设中"
+  },
+  "footer": {
+    "tagline": "ModelRadar · 以个人使用为先的模型接入管理工具",
+    "status": "V0.1 当前处于桌面基础阶段，模型目录和供应商功能尚未实现。"
+  }
+}

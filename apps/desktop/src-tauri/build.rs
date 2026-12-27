@@ -15,8 +15,8 @@ fn main() {
             0, 0, 1, 0, 1, 0, // ICONDIR
             1, 1, 0, 0, 1, 0, 32, 0, 48, 0, 0, 0, 22, 0, 0, 0, // ICONDIRENTRY
             40, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 32, 0, // BITMAPINFOHEADER
-            0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0x35, 0x65, 0xd8, 0xff, // BGRA pixel
+            0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x35, 0x65,
+            0xd8, 0xff, // BGRA pixel
             0, 0, 0, 0, // AND mask row
         ];
         fs::write(&icon_path, ICON).expect("failed to generate Windows icon");
