@@ -1,28 +1,19 @@
-# Node
+# Node and frontend build output
 node_modules/
 apps/desktop/node_modules/
 apps/desktop/dist/
+dist/
+build/
+coverage/
 
-# Rust
+# Rust build output
 target/
 apps/desktop/src-tauri/target/
 
 # Tauri generated files
 apps/desktop/src-tauri/gen/
 
-# Local environment and secrets
-.env
-.env.*
-!.env.example
-*.local
-
-# OS / editor
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-=======
-# Python
+# Python tooling caches (documentation and maintenance scripts)
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -31,29 +22,24 @@ __pycache__/
 .venv/
 venv/
 
-# Environment and secrets
+# Local environment, credentials, and secrets
 .env
 .env.*
 !.env.example
+*.local
 *.pem
 *.key
 secrets/
 .local/
 
-# Frontend
-node_modules/
-dist/
-build/
-coverage/
-
-# Local data
+# Local databases and runtime data
 *.db
 *.sqlite
 *.sqlite3
 data/
 logs/
 
-# Editors and OS
+# Editors and operating systems
 .vscode/
 .idea/
 .DS_Store
