@@ -1,5 +1,4 @@
-use std::io::{BufRead, BufReader, Read, Write};
-use std::net::TcpListener;
+use std::io::{BufRead, BufReader, Read};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
@@ -9,9 +8,8 @@ use reqwest::blocking::Client;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    CapabilityValue, ChatMessage, ChatRequest, ChatResponse, ChatRole, ConnectionStatus,
-    ProviderAdapter, ProviderCapabilities, ProviderError, ProviderErrorCategory, StreamEvent,
-    Usage,
+    CapabilityValue, ChatRequest, ChatResponse, ChatRole, ConnectionStatus, ProviderAdapter,
+    ProviderCapabilities, ProviderError, ProviderErrorCategory, StreamEvent, Usage,
 };
 
 const MAX_RESPONSE_BYTES: u64 = 4 * 1024 * 1024;
@@ -413,7 +411,11 @@ impl ProviderAdapter for OpenAiChatAdapter {
 
 #[cfg(test)]
 mod tests {
+    use std::io::Write;
+    use std::net::TcpListener;
+
     use super::*;
+    use crate::ChatMessage;
     use modelradar_domain::ApiProtocol;
 
     const TEST_KEY: &str = "sk-mock-test-key-0123456789";

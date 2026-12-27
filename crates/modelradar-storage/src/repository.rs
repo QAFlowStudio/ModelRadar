@@ -1,11 +1,10 @@
 use std::path::Path;
 
 use modelradar_domain::{
-    validate_catalog, AccessOption, AccessType, ActiveModelRef, ApiProtocol, Capability, Catalog,
-    CatalogDetail, CatalogListItem, CatalogQuery, ChangelogEntry, EligibilityStatus,
-    EvidenceRecord, EvidenceStatus, FreeType, Model, ModelLifecycleStatus, Provider,
-    ProviderConfig, ProviderStatus, QuotaStatus, ServiceStatus, SourceType, SubjectType,
-    VerificationStatus,
+    validate_catalog, AccessOption, AccessType, ActiveModelRef, ApiProtocol, Catalog,
+    CatalogDetail, CatalogListItem, CatalogQuery, EligibilityStatus, EvidenceRecord,
+    EvidenceStatus, FreeType, Model, ModelLifecycleStatus, Provider, ProviderConfig,
+    ProviderStatus, QuotaStatus, ServiceStatus, SourceType, SubjectType, VerificationStatus,
 };
 use rusqlite::{params, params_from_iter, Connection, OptionalExtension, Row};
 use serde::de::DeserializeOwned;
