@@ -5,10 +5,10 @@ This roadmap is directional. A milestone is complete only when its acceptance cr
 ## M0 — Repository and product foundation
 
 - [x] Create repository and product homepage.
-- [ ] Define product scope, taxonomy, and trust principles.
-- [ ] Define initial architecture and data concepts.
-- [ ] Add contribution and security guidance.
-- [ ] Add documentation validation in CI.
+- [x] Define product scope, taxonomy, and trust principles.
+- [x] Define initial architecture and data concepts.
+- [x] Add contribution and security guidance.
+- [x] Add documentation validation workflow and local validator.
 - [ ] Agree on MVP boundaries and architecture decisions.
 
 ## M1 — Catalog MVP
