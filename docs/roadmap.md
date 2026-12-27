@@ -1,24 +1,25 @@
 # Roadmap
 
-This roadmap is directional. A milestone is complete only when its acceptance criteria and tests pass.
+This roadmap is directional. A milestone is complete only when its acceptance criteria and tests pass. Checked items record decisions or repository work already completed; they do not imply that future product capabilities are implemented.
 
 ## M0 — Repository and product foundation
 
 - [x] Create repository and product homepage.
 - [x] Define product scope, taxonomy, and trust principles.
-- [x] Define initial architecture and data concepts.
+- [x] Select the V0.1 implementation architecture: Tauri 2, React, TypeScript, Vite, Rust, and SQLite.
 - [x] Add contribution and security guidance.
 - [x] Add documentation validation workflow and local validator.
-- [ ] Agree on MVP boundaries and architecture decisions.
+- [ ] Complete baseline engineering checks and protect the main branch.
 
 ## M1 — Catalog MVP
 
-- Provider and model schemas.
-- Source registry and evidence records.
+- Provider, model, access-option, and evidence schemas.
+- SQLite migrations and repository layer.
 - Import a small curated set of provider records.
 - Search, filter, and detail views.
 - Region, account, and access-type display.
 - Staleness and confidence indicators.
+- Versioned online catalog update and offline read.
 
 **Exit criteria:** catalog records are traceable to evidence and never present unknown or trial access as confirmed permanent free API access.
 
@@ -50,7 +51,7 @@ This roadmap is directional. A milestone is complete only when its acceptance cr
 - Provider adapter contracts.
 - Connection test initiated by the user.
 - Manual model selection.
-- Unified API endpoint.
+- Unified API endpoint for the desktop application.
 - Usage and routing diagnostics.
 
 **Exit criteria:** supported providers pass adapter contract tests and credentials are not exposed in logs or public catalog data.
