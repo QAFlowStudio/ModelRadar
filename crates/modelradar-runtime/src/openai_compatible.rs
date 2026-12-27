@@ -507,7 +507,9 @@ mod tests {
         let captured = handle.join().unwrap();
         assert_eq!(response.content, "hi there");
         assert_eq!(response.usage.as_ref().unwrap().total_tokens, Some(7));
-        assert!(captured.contains("authorization: bearer sk-mock-test-key-0123456789"));
+        assert!(captured
+            .to_lowercase()
+            .contains("authorization: bearer sk-mock-test-key-0123456789"));
         assert!(captured.contains("\"stream\":false"));
         assert!(captured.contains("\"model\":\"gpt-4o-mini\""));
         assert!(!format!("{response:?}").contains(TEST_KEY));
