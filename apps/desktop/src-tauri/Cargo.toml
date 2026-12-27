@@ -21,4 +21,4 @@ modelradar-domain = { path = "../../../crates/modelradar-domain" }
 modelradar-storage = { path = "../../../crates/modelradar-storage" }
 modelradar-catalog-sync = { path = "../../../crates/modelradar-catalog-sync" }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "blocking"] }
-chrono = { version = "0.4", default-features = false, features = ["clock"] }
+chrono = { version = "0.4", features = ["clock"] }
