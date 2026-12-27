@@ -11,7 +11,7 @@ ModelRadar helps users discover, verify, and manage AI model access options. It 
 - Help users understand eligibility, region, quotas, account requirements, and verification freshness before configuring a provider.
 - Provide a safe local place to manage provider configuration and, in a later version, expose selected models to compatible local Agent clients.
 
-## What counts as free?
+## Free-access categories
 
 ModelRadar uses explicit access categories so that different kinds of “free” access are never conflated.
 
@@ -26,13 +26,15 @@ ModelRadar uses explicit access categories so that different kinds of “free”
 
 A model may have multiple access routes with different terms. A free web interface does not prove that a free API exists, and trial credits do not count as a permanent free tier.
 
-## Initial product scope
+## Product direction
 
-- **V0.1 — Windows desktop manager:** establish a local resource catalog, evidence and access classification, local cache, personal favorites, provider configuration, and user-controlled model selection.
-- **V0.2 — Local Model Gateway:** expose selected, configured models to compatible local Agent clients through an authenticated loopback API.
-- **Later versions:** richer resource discovery, verification and monitoring, additional provider protocols, and carefully scoped routing features.
+- **V1.0 — Windows desktop model manager:** deliver a traceable resource catalog, access classification, local cache, personal resource library, secure provider configuration, and user-controlled model selection and conversation.
+- **V2.0 — Local Model Gateway:** expose selected, configured models to compatible local Agent clients through an authenticated loopback API.
+- **Later versions:** richer resource discovery, verification and monitoring, additional provider protocols, explainable recommendations, and carefully scoped routing features.
 
-The planned technology is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. Windows Credential Manager is the planned storage location for provider secrets. These are implementation plans, not claims that the corresponding features are already available. Client compatibility will be claimed only after integration testing.
+## Technology
+
+The planned technology is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. SQLite access and credential handling are owned by the Rust backend. Windows Credential Manager is the planned storage location for provider secrets. These are implementation plans, not claims that the corresponding features are already available. Client compatibility will be claimed only after integration testing.
 
 ## Product principles
 
@@ -44,7 +46,7 @@ The planned technology is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. Wi
 - Do not bypass provider access controls, regional restrictions, rate limits, or terms of service.
 - Keep credentials local and avoid exposing secrets in logs or diagnostics.
 
-## Project status
+## Repository status
 
 The project is in its engineering foundation stage. The Windows desktop shell is being established. The model catalog, provider adapters, credential management, and Local Model Gateway are not yet available.
 
@@ -55,6 +57,7 @@ The public project website is published through GitHub Pages:
 - [Architecture](docs/architecture.md)
 - [Technical design](docs/technical-design-v0.1.md)
 - [Roadmap](docs/roadmap.md)
+- [Windows release checklist](docs/windows-release-checklist.md)
 - [Development setup](docs/development.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
