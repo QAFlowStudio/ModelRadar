@@ -500,9 +500,10 @@ impl CatalogRepository {
              FROM library_items WHERE is_favorite = 1
              ORDER BY target_type, target_id",
         )?;
-        Ok(stmt
+        let items = stmt
             .query_map([], row_library_item)?
-            .collect::<Result<Vec<_>, _>>()?)
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(items)
     }
 
     pub fn sync_state(&self) -> Result<CatalogSyncState, StorageError> {
@@ -551,9 +552,10 @@ impl CatalogRepository {
                     enabled, created_at, updated_at
              FROM provider_configs ORDER BY display_name, config_id",
         )?;
-        Ok(stmt
+        let configs = stmt
             .query_map([], row_provider_config)?
-            .collect::<Result<Vec<_>, _>>()?)
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(configs)
     }
 
     pub fn get_provider_config(
