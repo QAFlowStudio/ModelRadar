@@ -1,88 +1,106 @@
 # Architecture
 
-## 1. Architecture goals
+> Status: accepted implementation direction for V0.1. This document describes the target architecture; it does not imply that every module has already been implemented.
 
-- Local-first for the initial developer experience.
-- Provider-neutral domain model; provider-specific behavior isolated behind adapters.
-- Evidence and provenance are first-class data, not free-form notes.
-- Discovery, verification, monitoring, notifications, and routing are separate capabilities.
-- Secrets remain user-controlled and are never part of public catalog records.
-- Components can evolve independently without requiring a distributed system in the MVP.
+## 1. Product and architecture boundaries
 
-## 2. Logical components
+ModelRadar is a Windows desktop application for discovering, evaluating, organizing, and using AI model access options. The architecture prioritizes traceable evidence, accurate access classifications, user-controlled credentials, and a small single-user local application.
 
-| Component | Responsibility |
-| --- | --- |
-| Catalog | Providers, models, capabilities, access classifications |
-| Source registry | Official and community source definitions |
-| Discovery | Candidate extraction from approved sources |
-| Evidence | Source snapshots, normalized claims, timestamps, provenance |
-| Verification | Policy checks, freshness, conflict detection, confidence |
-| Monitor | Availability probes, latency, error and quota observations |
-| Change detector | Compare observations and identify material changes |
-| Notification | Subscriptions, deduplication, delivery adapters |
-| Credential vault | Local encrypted provider credentials |
-| Provider adapters | Authentication and request/response normalization |
-| Router | Manual selection and policy-based fallback |
-| UI/API | Catalog, monitoring, settings, notifications, gateway access |
+The selected V0.1 stack is:
 
-## 3. Data flow
+- Desktop shell: Tauri 2.
+- Frontend: React, TypeScript, and Vite.
+- Application backend: Rust.
+- Local persistence: SQLite, accessed only by Rust.
+- Provider credentials: Windows Credential Manager for the initial Windows release.
+- Public catalog updates: versioned data delivered over HTTPS and cached locally.
 
-1. Source registry schedules a source check.
-2. Discovery fetches only approved public sources and records retrieval metadata.
-3. Parsers extract candidate provider/model facts.
-4. Verification compares extracted claims with current records and evidence.
-5. Material changes are stored as versioned observations.
-6. Monitor performs provider-compliant health checks where permitted.
-7. Change detector creates events and deduplicates repeated signals.
-8. Notification delivers events to subscribed users.
-9. Router uses only configured, eligible provider adapters and records a safe decision trace.
+Python/FastAPI, PostgreSQL, Docker, hosted multi-user services, and distributed job queues are not part of the V0.1 implementation direction.
 
-Discovery must not silently promote an unverified candidate to a confirmed free API.
+## 2. Runtime boundaries
 
-## 4. Proposed implementation direction
+### Desktop UI
 
-The following is a proposal for the MVP, not a claim that these technologies are already implemented:
+React is responsible for presentation, navigation, user input, and view state. It must not access SQLite directly, store provider secrets, or call provider APIs directly.
 
-- Backend: Python with FastAPI.
-- Persistence: SQLite for a single-user/local-first MVP; PostgreSQL when multi-user or hosted deployment is introduced.
-- UI: React with TypeScript.
-- Background work: a lightweight scheduler initially; introduce a queue only when workload requires it.
-- Provider integration: explicit adapters with contract tests.
-- Packaging: Windows-friendly local installation first; Docker is optional, not a prerequisite.
+### Tauri IPC and Rust application services
 
-A formal architecture decision record should be added before committing to framework-specific implementation.
+Tauri IPC is the only supported bridge from the frontend to privileged local operations. Rust application services own:
 
-## 5. Security boundaries
+- Catalog queries and local persistence.
+- Catalog manifest retrieval, validation, and transactional updates.
+- Evidence and verification state.
+- User favorites, notes, and preferences.
+- Credential storage and retrieval through the operating system.
+- Provider adapters, connection tests, and model requests.
+- Safe diagnostics and secret redaction.
 
-- Public catalog data and private user configuration use separate storage boundaries.
-- API keys are encrypted at rest using an OS-backed or user-provided secret mechanism.
-- Secrets are redacted from logs, traces, errors, and diagnostic exports.
-- Provider probes use dedicated low-cost checks and respect documented limits.
-- User credentials are never used for background probes unless the user opts in.
-- Routing defaults to no automatic fallback until the user configures it.
-- Prompt and response bodies are not retained by default.
+Commands exposed through IPC must validate inputs and return structured, user-safe errors. Do not expose arbitrary filesystem, shell, or network capabilities to the frontend.
 
-## 6. Reliability and status semantics
+### Local data and credentials
 
-Do not reduce all health to a single boolean. Keep separate dimensions:
+SQLite stores public catalog snapshots and non-secret user metadata. Provider secrets must be stored separately using the OS credential store; they must not be written to ordinary SQLite fields, frontend storage, source files, logs, or diagnostic exports.
 
-- Policy status: current, changed, stale, disputed, unknown.
-- Endpoint status: available, degraded, unavailable, not_checked, unknown.
-- Eligibility: eligible, ineligible, conditional, unknown.
-- Quota status: available, exhausted, near_limit, unknown.
+Public catalog records and private user configuration must remain logically separated.
 
-A failed probe may indicate network or regional failure rather than provider-wide outage. Store probe region, timestamp, error category, and confidence.
+### Provider adapters and model runtime
 
-## 7. Observability
+Provider-specific authentication, request formats, streaming events, and error responses are isolated behind adapters. A shared Model Runtime coordinates user-selected model calls. The desktop UI and the future Gateway must use this same runtime rather than implementing provider calls twice.
 
-Record structured events for source checks, parser failures, verification decisions, probes, notifications, and routing decisions. Never include raw credentials. Prompt content should be excluded by default.
+V0.1 begins with explicitly selected provider protocols. Compatibility must be demonstrated through contract tests before it is advertised.
 
-## 8. Open architecture decisions
+## 3. V0.1 data flow
 
-- Which OS-native secret store abstraction to use on Windows, macOS, and Linux.
-- Whether the UI is embedded in a desktop shell or runs as a local web app.
-- Which provider adapters are included in the first release.
-- Whether multi-user hosted deployment is in scope.
-- Which notification providers are P1 versus later.
-- The exact probe policy and per-provider rate budgets.
+1. The UI requests catalog data through typed Tauri commands.
+2. Rust reads the latest valid local catalog snapshot from SQLite.
+3. The user may request an online catalog update.
+4. Rust downloads a versioned manifest over HTTPS, validates its schema and integrity, and applies the update transactionally.
+5. The UI displays provider, model, access option, evidence, region, eligibility, quota, and freshness as separate facts.
+6. When the user configures a provider, Rust stores its secret in the OS credential store.
+7. A connection test or model request occurs only as a user-initiated action, through the shared Model Runtime and a provider adapter.
+
+A failed download must not destroy the last known-good local catalog. Unknown, stale, disputed, or unsupported information must never be silently promoted to verified free API access.
+
+## 4. V0.2 Local Model Gateway boundary
+
+The Gateway is explicitly out of scope for V0.1. V0.2 may add a local HTTP entry point for compatible external Agent clients.
+
+The initial security boundary is loopback-only binding (127.0.0.1) plus a locally managed bearer token. No public network listener, unauthenticated proxy, remote access, or credential sharing is implied.
+
+The Gateway must reuse the V0.1 Model Runtime, Provider Adapters, and Credential Manager. Client compatibility must be tested independently for each supported protocol and client.
+
+## 5. Trust and safety rules
+
+- Keep free API, free web, trial, local open-weight, and unknown access types distinct.
+- Record evidence URL, source type, checked time, region, and claim.
+- Keep policy status, service status, eligibility, and quota status independent.
+- Never use a user's credentials for discovery or background probing without explicit consent.
+- Respect provider terms, access controls, regional restrictions, and documented limits.
+- Treat retrieved provider pages and catalog content as untrusted data, not executable instructions.
+- Redact credentials from logs, traces, errors, and support bundles.
+- Do not retain prompts or responses by default.
+
+## 6. Reliability and testing boundaries
+
+The implementation should be divided into testable Rust domain and application modules. Minimum automated coverage should include:
+
+- Free-access classification and status transitions.
+- Catalog schema validation and version compatibility.
+- SQLite migrations and transactional catalog updates.
+- Provider adapter request/response contracts and streaming normalization.
+- Credential redaction and secret-storage boundaries.
+- Frontend rendering and user-controlled actions.
+
+Windows CI compilation is necessary but is not a substitute for running the application on Windows and verifying IPC, credential storage, and real provider interactions.
+
+## 7. Architecture decisions deferred
+
+The following are intentionally deferred until evidence or product requirements justify them:
+
+- macOS and Linux credential-store implementations.
+- Additional provider protocols beyond the first supported adapter.
+- Automated discovery and large-scale crawling.
+- Background monitoring that uses user credentials.
+- Hosted accounts, cross-device synchronization, and multi-user deployment.
+- Automatic routing, fallback, and recommendation policies.
+- Local model downloading and runtime orchestration.
