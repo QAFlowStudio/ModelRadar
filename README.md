@@ -56,7 +56,7 @@ The public project website is published through GitHub Pages:
 - [Product scope](docs/product-scope.md)
 - [Architecture](docs/architecture.md)
 - [Technical design](docs/technical-design-v0.1.md)
-- [Roadmap](docs/roadmap.md)
+- [Roadmap](docs/roadmap.md)\n- [Development plan](docs/development-plan.md)
 - [Windows release checklist](docs/windows-release-checklist.md)
 - [Development setup](docs/development.md)
 - [Contributing](CONTRIBUTING.md)
