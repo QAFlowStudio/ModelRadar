@@ -76,7 +76,7 @@ jobs:
       - name: Generate installer SHA-256 checksum
         shell: pwsh
         run: |
-          $installer = Get-ChildItem "apps/desktop/src-tauri/target/release/bundle/nsis/*.exe" | Select-Object -First 1
+          $installer = Get-ChildItem "target/release/bundle/nsis/*.exe" | Select-Object -First 1
           if (-not $installer) { throw "NSIS installer was not produced" }
           $hash = (Get-FileHash -Algorithm SHA256 -Path $installer.FullName).Hash.ToLowerInvariant()
           "$hash  $($installer.Name)" | Set-Content -Path "installer.sha256" -Encoding utf8
@@ -87,7 +87,7 @@ jobs:
         with:
           name: modelradar-windows-x64-nsis-installer-unsigned
           path: |
-            apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+            target/release/bundle/nsis/*.exe
             installer.sha256
           if-no-files-found: error
           retention-days: 7
