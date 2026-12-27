@@ -43,10 +43,11 @@ pub struct CredentialRef(String);
 impl CredentialRef {
     pub fn for_provider_config(config_id: &str) -> Result<Self, CredentialError> {
         let bytes = config_id.as_bytes();
+        let is_lower_alnum = |b: u8| b.is_ascii_lowercase() || b.is_ascii_digit();
         let valid = bytes.len() >= 3
             && bytes.len() <= 64
-            && bytes[0].is_ascii_lowercase()
-            && bytes[bytes.len() - 1].is_ascii_lowercase()
+            && is_lower_alnum(bytes[0])
+            && is_lower_alnum(bytes[bytes.len() - 1])
             && bytes
                 .iter()
                 .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || *b == b'-');
@@ -348,6 +349,11 @@ mod tests {
     fn credential_ref_is_scoped_and_validated() {
         let reference = CredentialRef::for_provider_config("provider-config-1").unwrap();
         assert_eq!(reference.as_str(), "modelradar/provider/provider-config-1");
+        let generated = CredentialRef::for_provider_config("cfg-a1b2c3d4e5f60718").unwrap();
+        assert_eq!(
+            generated.as_str(),
+            "modelradar/provider/cfg-a1b2c3d4e5f60718"
+        );
         assert!(CredentialRef::for_provider_config("../escape").is_err());
         assert!(CredentialRef::for_provider_config("OpenAI").is_err());
         assert!(CredentialRef::for_provider_config("ab").is_err());
