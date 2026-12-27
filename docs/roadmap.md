@@ -310,7 +310,7 @@ V1.0 发布时，用户应能够：
 
 | 阶段 | 状态 | PR / 证据 | 验收日期 | 备注 |
 | --- | --- | --- | --- | --- |
-| Foundation | NOT STARTED | — | — | 工程基础与质量门禁 |
+| Foundation | IN PROGRESS | `fix/v1-foundation-quality-gates` | — | README 校验已修复；Windows CI 增加可执行文件 Artifact 和 Rust 基线测试；npm lockfile 与 `npm ci` 仍待完成。|
 | V1-01 数据模型与 SQLite | NOT STARTED | — | — | 领域模型和持久化 |
 | V1-02 资源目录 UI | NOT STARTED | — | — | 搜索、筛选和详情 |
 | V1-03 目录同步与个人资源库 | NOT STARTED | — | — | 在线同步、离线缓存 |
