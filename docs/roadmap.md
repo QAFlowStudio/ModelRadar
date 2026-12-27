@@ -63,7 +63,7 @@ V1.0 发布时，用户应能够：
 
 - [x] README 与文档校验器一致，文档校验通过。
 - [x] CI 使用 lockfile 和 `npm ci`，可重复安装。
-- [ ] 前端构建、Rust 格式检查、Rust 测试和 Rust 检查均通过（前端本地已通过；Rust 需 Windows CI 实跑确认）。
+- [x] 前端构建、Rust 格式检查、Rust 测试和 Rust 检查均通过（[Windows Desktop CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872)；17 项 Vitest + 39 项 Rust 单元测试）。
 - [x] CI 状态准确区分“编译产物”和“可安装发布包”。
 - [ ] 主分支保护规则和必需检查已经配置并实际生效。
 
@@ -88,9 +88,9 @@ V1.0 发布时，用户应能够：
 **验收标准**
 
 - [x] 数据模型可表达一个模型的多种访问方式及各自证据。
-- [ ] 数据库可初始化、升级和重新打开（Rust 测试待 Windows CI 实跑）。
-- [ ] Migration 失败不会留下半更新数据库（待 Rust 测试实跑）。
-- [ ] 核心领域规则和持久化测试通过（Python Schema/种子校验通过；Rust 测试待实跑）。
+- [x] 数据库可初始化、升级和重新打开（Rust 单元测试通过；[CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872)）。
+- [x] Migration 失败不会留下半更新数据库（事务/回滚测试通过）。
+- [x] 核心领域规则和持久化测试通过（Python Schema/种子校验 + Rust 单元测试通过）。
 
 ### V1-02：模型资源目录 UI
 
@@ -128,14 +128,14 @@ V1.0 发布时，用户应能够：
 - [x] 支持手动触发同步并展示同步结果。
 - [ ] 建立收藏、个人备注、标签和默认模型功能（收藏/备注/标签已实现，默认模型依赖 Provider 配置）。
 - [x] 公共目录数据与个人数据分离存储。
-- [x] 覆盖网络失败、文件损坏、版本不兼容和回滚测试（测试已编写，待 Rust 实跑）。
+- [x] 覆盖文件损坏、版本不兼容和回滚测试（Rust 单元测试通过；网络失败待 Windows 运行验证）。
 
 **验收标准**
 
-- [ ] 下载文件未经校验不得进入正式目录（校验逻辑已实现，待 Rust 测试实跑）。
-- [ ] 同步失败不会破坏已有可用数据（事务逻辑已实现，待 Rust 测试实跑）。
+- [x] 下载文件未经校验不得进入正式目录（Manifest/SHA-256/Schema 校验测试通过）。
+- [x] 同步失败不会破坏已有可用数据（事务切换与 Repository 测试通过）。
 - [ ] 离线状态下目录和个人收藏可正常读取（待 Windows 运行验证）。
-- [ ] 公共目录更新不会覆盖用户备注、收藏和本地配置（Repository 测试已编写，待 Rust 实跑）。
+- [x] 公共目录更新不会覆盖用户备注、收藏和本地配置（Repository 测试通过）。
 
 ### V1-04：Provider 配置与凭据安全
 
@@ -151,14 +151,14 @@ V1.0 发布时，用户应能够：
 - [x] 对日志、错误信息、诊断信息和崩溃信息进行密钥脱敏。
 - [x] 处理密钥缺失、权限失败、更新和删除。
 - [x] 明确卸载、重装和用户主动清理时的凭据生命周期（见 [Foundation 审查与决策记录 §5](foundation-review.md#5-credential-lifecycle-policy-v1-04)；实机验证待 V1-06）。
-- [x] 建立凭据读写、脱敏和权限失败测试（待 Windows CI 实跑）。
+- [x] 建立凭据引用、脱敏和内存存储错误路径测试（Rust 单元测试通过；真实 Windows 凭据存储待实机验证）。
 
 **验收标准**
 
 - [ ] 明文 API Key 不进入 SQLite、普通配置文件或日志（代码边界已建立，待实机扫描验证）。
 - [ ] 用户可以新增、更新、测试和删除 Provider 凭据（待 Windows 运行验证）。
 - [x] 凭据访问失败时给出可理解错误，不泄露密钥。
-- [ ] 安全测试覆盖日志、异常和诊断路径（Rust 测试待实跑）。
+- [x] 安全测试覆盖脱敏与错误文案路径（Rust 单元测试通过；真实权限失败路径待实机验证）。
 
 ### V1-05：模型调用与手动切换
 
@@ -175,23 +175,23 @@ V1.0 发布时，用户应能够：
 - [x] 展示当前 Provider、Model 和连接状态。
 - [x] 支持用户手动切换模型。
 - [x] 切换模型时明确提示上下文是否保留及其限制。
-- [x] 为 Adapter 建立契约测试和模拟服务测试（待 Windows CI 实跑）。
+- [x] 为 Adapter 建立契约测试和模拟服务测试（Rust Mock 服务测试通过）。
 - [ ] 使用真实服务完成受控联调；测试密钥不得进入仓库和日志。
 
 **验收标准**
 
 - [ ] 至少一个兼容 Provider 可完成连接测试和真实对话（需用户提供授权测试账号）。
-- [ ] 流式输出、取消和错误提示行为正确（Mock 测试已写，待 Rust 实跑）。
+- [x] 流式输出、取消和错误提示行为正确（Mock 服务契约测试通过；真实 UI 行为待实机验证）。
 - [ ] 用户可以手动切换模型，界面状态与实际请求一致（待 Windows 运行验证）。
-- [ ] Adapter 契约测试通过，密钥无泄露（待 Rust 实跑与日志扫描）。
+- [x] Adapter 契约测试通过且未在测试中暴露密钥（Rust 测试通过；真实日志扫描待实机验证）。
 
 ### V1-06：质量验证与 Windows 打包
 
 **估算：5–8 个工作日。**
 
-- [x] 完成单元测试、集成测试、Adapter 契约测试和前端交互测试（已编写，待 Windows CI 实跑）。
-- [ ] 完成 Windows x64 构建（CI 配置已就绪，待实跑）。
-- [x] 启用 Tauri bundler，产出首发 NSIS 安装包（未签名，待 CI 实跑确认）。
+- [x] 完成单元测试、集成测试、Adapter 契约测试和前端交互测试（[CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) 全通过）。
+- [x] 完成 Windows x64 构建（MSVC 工具链 Windows CI 实跑通过）。
+- [x] 启用 Tauri bundler，产出首发 NSIS 安装包（未签名：`ModelRadar_0.1.0_x64-setup.exe`）。
 - [ ] 评估并验证 MSI 包；不将尚未验证的格式列为正式支持。
 - [ ] 验证 Windows 10/11 x64 安装、启动、升级、卸载和重装。
 - [ ] 验证干净用户环境、非管理员用户和中文/空格路径。
@@ -200,7 +200,7 @@ V1.0 发布时，用户应能够：
 - [ ] 验证 SQLite 数据迁移、损坏恢复和备份恢复。
 - [ ] 验证 API Key 保存、读取、更新、删除和卸载策略。
 - [ ] 验证安装包签名、时间戳和 SHA-256 校验值。
-- [ ] 将安装包、校验文件和测试报告作为 CI Artifact 保存。
+- [x] 将安装包和 SHA-256 校验文件作为 CI Artifact 保存（`modelradar-windows-x64-nsis-installer-unsigned`；测试日志留存于 CI Run）。
 - [ ] 完成 Windows 发布检查清单中的全部阻断项。
 
 **验收标准**
@@ -310,13 +310,13 @@ V1.0 发布时，用户应能够：
 
 | 阶段 | 状态 | PR / 证据 | 验收日期 | 备注 |
 | --- | --- | --- | --- | --- |
-| Foundation | BLOCKED | `fix/v1-foundation-quality-gates`; [审查记录](foundation-review.md) | — | lockfile、`npm ci`、依赖审查、工作流加固和测试约定已完成；阻塞于管理员配置并验证 main 分支保护，以及 Windows CI/Rust 门禁实跑。|
-| V1-01 数据模型与 SQLite | IN PROGRESS | `crates/modelradar-domain`, `crates/modelradar-storage`, `catalog/` | — | 领域类型、Schema/种子/校验器和 SQLite migrations/Repository 已实现；Python 校验与 rustfmt 通过，Rust 测试待具备 MSVC 链接器的 Windows CI 实跑。|
-| V1-02 资源目录 UI | IN PROGRESS | `apps/desktop/src/App.tsx`, `src/catalog-utils.ts` | — | 目录、搜索/筛选、详情、证据、双语与状态提示已实现；`npm ci`、`npm run build`、17 项 Vitest 测试本地通过；IPC 联调待 Windows 运行验证。|
-| V1-03 目录同步与个人资源库 | IN PROGRESS | `crates/modelradar-catalog-sync`, `apps/desktop/src-tauri/src/sync.rs` | — | Manifest/SHA-256/Schema 校验、事务切换与失败保留旧版本、收藏/备注/标签已实现；HTTP 同步与 Rust 测试待 Windows CI 实跑。|
-| V1-04 Provider 与凭据 | IN PROGRESS | `crates/modelradar-credentials`, `crates/modelradar-domain/src/provider_config.rs` | — | Windows Credential Manager FFI、脱敏、生命周期补偿与配置 UI 已实现；Rust 测试与真实 Windows 凭据存储待 CI/实机验证。|
-| V1-05 模型调用与手动切换 | IN PROGRESS | `crates/modelradar-runtime`, `apps/desktop/src/provider-utils.ts` | — | 统一契约、OpenAI Chat Completions Adapter、流式/取消/错误映射、Mock 契约测试与对话 UI 已实现；Rust 测试与真实联调待验证。|
-| V1-06 Windows 验证与打包 | IN PROGRESS | `tauri.conf.json`, `.github/workflows/desktop-windows.yml` | — | 已启用 NSIS 打包并生成 SHA-256；未签名，干净 Windows 安装/升级/卸载与签名仍需实机验收。|
+| Foundation | BLOCKED | `fix/v1-foundation-quality-gates`; [审查记录](foundation-review.md); [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872), [Validate #52136135871](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52136135871) | — | lockfile、`npm ci`、依赖审查、工作流加固、测试约定及 Windows CI 门禁均已实跑通过；仅阻塞于管理员配置并验证 main 分支保护。|
+| V1-01 数据模型与 SQLite | IN PROGRESS | `crates/modelradar-domain`, `crates/modelradar-storage`, `catalog/`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | 领域类型、Schema/种子/校验器、SQLite migrations/Repository 及 Rust 测试通过；Windows 实机数据库恢复待验证。|
+| V1-02 资源目录 UI | IN PROGRESS | `apps/desktop/src/App.tsx`, `src/catalog-utils.ts`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | 目录、搜索/筛选、详情、证据、双语与状态提示已实现；17 项 Vitest 与前端构建通过；IPC 联调待 Windows 运行验证。|
+| V1-03 目录同步与个人资源库 | IN PROGRESS | `crates/modelradar-catalog-sync`, `apps/desktop/src-tauri/src/sync.rs`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | Manifest/SHA-256/Schema 校验、事务切换、收藏/备注/标签及 Rust 单元测试通过；HTTP 同步与离线行为待 Windows 实机验证。|
+| V1-04 Provider 与凭据 | IN PROGRESS | `crates/modelradar-credentials`, `crates/modelradar-domain/src/provider_config.rs`; [生命周期策略](foundation-review.md#5-credential-lifecycle-policy-v1-04) | — | Windows Credential Manager FFI、URL/SSRF 校验、脱敏、生命周期补偿、配置 UI 与 Rust 测试已实现；真实 Windows 凭据存储与实机日志扫描待验证。|
+| V1-05 模型调用与手动切换 | IN PROGRESS | `crates/modelradar-runtime`, `apps/desktop/src/provider-utils.ts`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | 统一契约、OpenAI Chat Completions Adapter、流式/取消/错误映射、Mock 契约测试与对话 UI 已通过 CI；真实 Provider 联调待授权账号。|
+| V1-06 Windows 验证与打包 | IN PROGRESS | `tauri.conf.json`, `.github/workflows/desktop-windows.yml`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | CI 已构建未签名 NSIS 安装包 `ModelRadar_0.1.0_x64-setup.exe` 与 SHA-256 Artifact；干净 Windows 安装/升级/卸载与签名仍需实机验收。|
 | V1-07 Beta 与正式发布 | NOT STARTED | — | — | V1.0 发布门槛 |
 
 ## 8. 相关文档

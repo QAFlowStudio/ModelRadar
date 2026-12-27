@@ -48,7 +48,7 @@ The technology stack is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. SQLi
 
 ## Repository status
 
-The project is implementing V1.0 in stage order. The Windows desktop shell now includes code for a local SQLite-backed resource catalog with evidence, bilingual catalog UI, static public catalog verification/sync, a personal favorites/notes library, provider configuration with Windows Credential Manager storage, an OpenAI Chat Completions compatible runtime with streaming and cancellation, and an unsigned NSIS installer build. Rust compilation/tests, real Windows credential behavior, real provider integration and clean Windows installation remain unverified; no signed release or Local Model Gateway is available yet. See [docs/roadmap.md](docs/roadmap.md) for actual stage status.
+The project is implementing V1.0 in stage order. The Windows desktop includes a local SQLite-backed resource catalog with evidence, bilingual catalog UI, static public catalog verification/sync, a personal favorites/notes library, provider configuration with Windows Credential Manager storage, an OpenAI Chat Completions compatible runtime with streaming and cancellation, and an unsigned NSIS installer produced by Windows CI. CI passes frontend and Rust test suites and generates an installer with SHA-256 checksum. Real Windows credential behavior, clean-machine installation/upgrade/uninstall, real provider integration and installer signing remain unverified; no signed release or Local Model Gateway is available yet. See [docs/roadmap.md](docs/roadmap.md) for actual stage status.
 
 The public project website is published through GitHub Pages:
 
