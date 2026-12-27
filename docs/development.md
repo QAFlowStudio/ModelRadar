@@ -2,7 +2,7 @@
 
 ## Desktop application
 
-The Windows desktop application lives in apps/desktop.
+The Windows desktop application lives in `apps/desktop`. The selected stack is Tauri 2, React, TypeScript, Vite, and Rust.
 
 ### Prerequisites
 
@@ -18,34 +18,34 @@ Tauri prerequisites may change; consult the official Tauri 2 setup guide before 
 
 From the repository root:
 
-~~~powershell
+```powershell
 cd apps/desktop
 npm install
 npm run tauri -- dev
-~~~
+```
 
 For a frontend-only preview:
 
-~~~powershell
+```powershell
 cd apps/desktop
 npm run dev
-~~~
+```
 
-The browser preview does not provide native Tauri IPC. The desktop shell exposes a small get_app_info command to verify the Rust-to-frontend bridge.
+The browser preview does not provide native Tauri IPC. The desktop shell currently exposes only the minimal `get_app_info` command.
 
 ### Build
 
-~~~powershell
+```powershell
 cd apps/desktop
 npm install
 npm run build
 npm run tauri -- build --no-bundle
-~~~
+```
 
-The initial CI build compiles the Windows desktop executable without producing an installer. Installer packaging will be added after the first Windows build is verified.
+The current CI compiles the Windows desktop executable without producing an installer. Installer packaging and code signing are not part of the current foundation.
 
-## Current implementation boundary
+### Current implementation boundary
 
-This PR establishes the desktop shell, frontend build, Rust entry point, minimal IPC, and Windows CI. It does not yet implement the model catalog, provider configuration, credential storage, model calls, or Gateway.
+The repository currently contains the desktop shell, frontend build, Rust entry point, minimal IPC, and Windows CI. The model catalog, SQLite persistence, provider adapters, credential management, model calls, and Gateway are not yet implemented.
 
-Do not place provider API keys in frontend code, committed environment files, SQLite, logs, or test fixtures.
+Do not place provider API keys in frontend code, committed environment files, SQLite, logs, or test fixtures. Provider calls and credential access must be implemented in Rust behind explicit user actions.
