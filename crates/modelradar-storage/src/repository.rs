@@ -8,7 +8,7 @@ use modelradar_domain::{
 };
 use rusqlite::{params, params_from_iter, Connection, OptionalExtension, Row};
 use serde::de::DeserializeOwned;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::migrations::{apply_migrations, StorageError};
 
