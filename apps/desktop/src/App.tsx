@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { useTranslation } from "react-i18next";
 
 type AppInfo = {
   name: string;
@@ -7,69 +8,88 @@ type AppInfo = {
   platform: string;
 };
 
+type RuntimeState = "checking" | "connected" | "preview";
+
 export default function App() {
+  const { t, i18n } = useTranslation();
   const [appInfo, setAppInfo] = useState<AppInfo | null>(null);
-  const [runtimeMessage, setRuntimeMessage] = useState("Checking desktop runtime…");
+  const [runtimeState, setRuntimeState] = useState<RuntimeState>("checking");
+  const language = i18n.resolvedLanguage?.startsWith("zh") ? "zh-CN" : "en";
 
   useEffect(() => {
     invoke<AppInfo>("get_app_info")
       .then((info) => {
         setAppInfo(info);
-        setRuntimeMessage("Desktop runtime connected");
+        setRuntimeState("connected");
       })
-      .catch(() => {
-        setRuntimeMessage("Preview mode — launch through the Tauri desktop shell for native IPC");
-      });
+      .catch(() => setRuntimeState("preview"));
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = t("app.title");
+  }, [language, t]);
+
+  const toggleLanguage = () => {
+    void i18n.changeLanguage(language === "zh-CN" ? "en" : "zh-CN");
+  };
 
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="#" aria-label="ModelRadar home">
+        <a className="brand" href="#" aria-label={t("app.home")}>
           <span className="brand-mark">M</span>
           <span>ModelRadar</span>
         </a>
-        <span className="version-tag">DESKTOP · V0.1 FOUNDATION</span>
+        <div className="topbar-actions">
+          <span className="version-tag">{t("app.version")}</span>
+          <button
+            className="language-toggle"
+            type="button"
+            onClick={toggleLanguage}
+            aria-label={t("language.switchLabel")}
+            title={t("language.switchLabel")}
+          >
+            {language === "zh-CN" ? "EN" : "中文"}
+          </button>
+        </div>
       </header>
 
       <section className="hero">
-        <div className="eyebrow"><span className="pulse" /> MODEL ACCESS, MADE CLEAR</div>
-        <h1>Find the right model.<br /><span>Know what’s really free.</span></h1>
-        <p className="hero-copy">
-          Discover AI model access options, understand their limits, and manage your
-          own provider connections from one Windows desktop app.
-        </p>
+        <div className="eyebrow"><span className="pulse" /> {t("hero.eyebrow")}</div>
+        <h1>{t("hero.titleLine1")}<br /><span>{t("hero.titleLine2")}</span></h1>
+        <p className="hero-copy">{t("hero.description")}</p>
         <div className="runtime-status" role="status">
           <span className={appInfo ? "status-dot online" : "status-dot"} />
-          <span>{runtimeMessage}</span>
+          <span>{t(`runtime.${runtimeState}`)}</span>
           {appInfo && <span className="runtime-version">{appInfo.version} · {appInfo.platform}</span>}
         </div>
       </section>
 
-      <section className="cards" aria-label="Product foundations">
+      <section className="cards" aria-label={t("features.ariaLabel")}>
         <article className="feature-card">
           <span className="card-index">01</span>
-          <h2>Discover</h2>
-          <p>Browse API, web, trial, and local model access options in one catalog.</p>
-          <span className="card-state">FOUNDATION IN PROGRESS</span>
+          <h2>{t("features.discover.title")}</h2>
+          <p>{t("features.discover.description")}</p>
+          <span className="card-state">{t("features.status")}</span>
         </article>
         <article className="feature-card">
           <span className="card-index">02</span>
-          <h2>Verify</h2>
-          <p>See source evidence, eligibility notes, limits, and last-checked dates.</p>
-          <span className="card-state">FOUNDATION IN PROGRESS</span>
+          <h2>{t("features.verify.title")}</h2>
+          <p>{t("features.verify.description")}</p>
+          <span className="card-state">{t("features.status")}</span>
         </article>
         <article className="feature-card">
           <span className="card-index">03</span>
-          <h2>Switch</h2>
-          <p>Configure your own provider and choose a model when you need it.</p>
-          <span className="card-state">FOUNDATION IN PROGRESS</span>
+          <h2>{t("features.switch.title")}</h2>
+          <p>{t("features.switch.description")}</p>
+          <span className="card-state">{t("features.status")}</span>
         </article>
       </section>
 
       <footer className="footer">
-        <span>ModelRadar · Personal-first model access manager</span>
-        <span>V0.1 is the desktop foundation. Catalog and provider features are not implemented yet.</span>
+        <span>{t("footer.tagline")}</span>
+        <span>{t("footer.status")}</span>
       </footer>
     </main>
   );
