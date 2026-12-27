@@ -38,7 +38,7 @@ Features are delivered incrementally. A roadmap item is not a claim that the fea
 ## Technology
 
 - Tauri 2
-- React + TypeScript + Vite
+- React + TypeScript + Vite + i18next (English and Simplified Chinese)
 - Rust
 - SQLite for local catalog and user metadata
 - Windows Credential Manager for provider secrets (implementation is planned in V0.1)
