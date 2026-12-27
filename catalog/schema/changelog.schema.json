@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qaflowstudio.github.io/ModelRadar/catalog/schema/changelog.schema.json",
+  "title": "ModelRadar public catalog changelog",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["catalog_version", "published_at", "summary"],
+    "properties": {
+      "catalog_version": { "type": "integer", "minimum": 1 },
+      "published_at": { "$ref": "definitions.json#/$defs/timestamp" },
+      "summary": { "type": "string", "minLength": 1 }
+    }
+  }
+}

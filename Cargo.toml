@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/modelradar-domain",
+    "crates/modelradar-storage",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+authors = ["QAFlowStudio"]
+license = "UNLICENSED"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

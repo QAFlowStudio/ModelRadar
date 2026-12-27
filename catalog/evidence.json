@@ -1,0 +1,74 @@
+[
+  {
+    "evidence_id": "ev-openai-chat-docs",
+    "subject_type": "access_option",
+    "subject_id": "openai-gpt-4o-mini-api",
+    "source_url": "https://platform.openai.com/docs/api-reference/chat",
+    "source_type": "official_docs",
+    "claim": "Official Chat Completions API reference; free-tier terms are not inferred from this document.",
+    "evidence_status": "unverified",
+    "checked_at": null,
+    "region": null,
+    "notes": "Seed pointer awaiting human verification."
+  },
+  {
+    "evidence_id": "ev-openai-pricing",
+    "subject_type": "provider",
+    "subject_id": "openai",
+    "source_url": "https://openai.com/api/pricing/",
+    "source_type": "official_pricing",
+    "claim": "Official pricing page; current free eligibility, regions and quota must be checked before classification.",
+    "evidence_status": "unverified",
+    "checked_at": null,
+    "region": null,
+    "notes": "Pricing changes frequently; no free-tier claim is made."
+  },
+  {
+    "evidence_id": "ev-anthropic-docs",
+    "subject_type": "access_option",
+    "subject_id": "anthropic-claude-3-5-haiku-api",
+    "source_url": "https://docs.anthropic.com/en/api/messages",
+    "source_type": "official_docs",
+    "claim": "Official Messages API reference; protocol support and free-tier terms require verification.",
+    "evidence_status": "unverified",
+    "checked_at": null,
+    "region": null,
+    "notes": "Seed pointer awaiting human verification."
+  },
+  {
+    "evidence_id": "ev-anthropic-pricing",
+    "subject_type": "provider",
+    "subject_id": "anthropic",
+    "source_url": "https://www.anthropic.com/pricing",
+    "source_type": "official_pricing",
+    "claim": "Official pricing page; current free eligibility, regions and quota must be checked before classification.",
+    "evidence_status": "unverified",
+    "checked_at": null,
+    "region": null,
+    "notes": "Pricing changes frequently; no free-tier claim is made."
+  },
+  {
+    "evidence_id": "ev-google-docs",
+    "subject_type": "access_option",
+    "subject_id": "google-gemini-2-0-flash-api",
+    "source_url": "https://ai.google.dev/gemini-api/docs",
+    "source_type": "official_docs",
+    "claim": "Official Gemini API documentation; protocol support and free-tier terms require verification.",
+    "evidence_status": "unverified",
+    "checked_at": null,
+    "region": null,
+    "notes": "Seed pointer awaiting human verification."
+  },
+  {
+    "evidence_id": "ev-google-pricing",
+    "subject_type": "provider",
+    "subject_id": "google-ai-studio",
+    "source_url": "https://ai.google.dev/pricing",
+    "source_type": "official_pricing",
+    "claim": "Official pricing page; current free eligibility, regions and quota must be checked before classification.",
+    "evidence_status": "unverified",
+    "checked_at": null,
+    "region": null,
+    "notes": "Pricing changes frequently; no free-tier claim is made."
+  }
+]

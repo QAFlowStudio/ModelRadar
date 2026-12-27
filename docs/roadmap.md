@@ -46,25 +46,25 @@ V1.0 发布时，用户应能够：
 
 ### 实施清单
 
-- [ ] 统一 README、路线图、文档校验器中的章节名称和链接。
-- [ ] 修复当前文档校验失败；确保 README 的产品分类、方向、技术和项目状态描述一致。
-- [ ] 为桌面应用生成并提交 npm lockfile。
-- [ ] 将 CI 安装命令切换为 `npm ci`，禁止依赖未锁定安装结果。
-- [ ] 检查 Node.js、Rust、Tauri CLI 版本策略，明确最低版本与 CI 版本。
-- [ ] 将文档校验、前端构建、Rust fmt、Rust test、Rust check 纳入明确的质量门禁。
-- [ ] 审查工作流触发路径，确保文档、脚本和应用配置变更能触发对应检查。
-- [ ] 明确当前 Windows CI 是可执行文件构建还是安装包构建，避免误导。
-- [ ] 建立测试目录和测试命名约定，为后续领域、持久化、适配器测试预留结构。
-- [ ] 审查 Dependabot PR，逐项验证兼容性，不批量合并大版本升级。
-- [ ] 确定主分支保护要求：PR、必要检查、代码审查和禁止直接推送。
-- [ ] 明确许可证决策与发布前责任人；许可证未确定前不对外承诺授权范围。
+- [x] 统一 README、路线图、文档校验器中的章节名称和链接。
+- [x] 修复当前文档校验失败；确保 README 的产品分类、方向、技术和项目状态描述一致。
+- [x] 为桌面应用生成并提交 npm lockfile。
+- [x] 将 CI 安装命令切换为 `npm ci`，禁止依赖未锁定安装结果。
+- [x] 检查 Node.js、Rust、Tauri CLI 版本策略，明确最低版本与 CI 版本。
+- [x] 将文档校验、前端构建、Rust fmt、Rust test、Rust check 纳入明确的质量门禁。
+- [x] 审查工作流触发路径，确保文档、脚本和应用配置变更能触发对应检查。
+- [x] 明确当前 Windows CI 是可执行文件构建还是安装包构建，避免误导。
+- [x] 建立测试目录和测试命名约定，为后续领域、持久化、适配器测试预留结构。
+- [x] 审查 Dependabot PR，逐项验证兼容性，不批量合并大版本升级。
+- [ ] 确定主分支保护要求：PR、必要检查、代码审查和禁止直接推送（要求已记录，等待管理员配置与验证）。
+- [x] 明确许可证决策与发布前责任人；许可证未确定前不对外承诺授权范围（发布负责人待定）。
 
 ### 验收标准
 
-- [ ] README 与文档校验器一致，文档校验通过。
-- [ ] CI 使用 lockfile 和 `npm ci`，可重复安装。
-- [ ] 前端构建、Rust 格式检查、Rust 测试和 Rust 检查均通过。
-- [ ] CI 状态准确区分“编译产物”和“可安装发布包”。
+- [x] README 与文档校验器一致，文档校验通过。
+- [x] CI 使用 lockfile 和 `npm ci`，可重复安装。
+- [ ] 前端构建、Rust 格式检查、Rust 测试和 Rust 检查均通过（前端本地已通过；Rust 需 Windows CI 实跑确认）。
+- [x] CI 状态准确区分“编译产物”和“可安装发布包”。
 - [ ] 主分支保护规则和必需检查已经配置并实际生效。
 
 ## 4. V1.0 — Windows 桌面模型管理器
@@ -75,67 +75,67 @@ V1.0 发布时，用户应能够：
 
 **估算：5–7 个工作日。**
 
-- [ ] 定义 Provider、Model、AccessOption、Evidence 的领域模型。
-- [ ] 定义六类访问分类及其校验规则。
-- [ ] 定义地区、账号要求、额度、限制、来源、核验时间和置信度字段。
-- [ ] 明确一个 Model 可关联多个 Provider 和多个 AccessOption。
-- [ ] 定义数据 Schema、版本号和向前兼容策略。
-- [ ] 建立 SQLite 数据库及 Migration 机制。
-- [ ] 建立 Repository 层；SQLite 访问仅由 Rust 负责。
-- [ ] 准备少量真实、可追溯的种子数据。
-- [ ] 为领域规则、迁移、Repository 和异常回滚编写测试。
+- [x] 定义 Provider、Model、AccessOption、Evidence 的领域模型。
+- [x] 定义六类访问分类及其校验规则。
+- [x] 定义地区、账号要求、额度、限制、来源、核验时间和置信度字段。
+- [x] 明确一个 Model 可关联多个 Provider 和多个 AccessOption。
+- [x] 定义数据 Schema、版本号和向前兼容策略。
+- [x] 建立 SQLite 数据库及 Migration 机制。
+- [x] 建立 Repository 层；SQLite 访问仅由 Rust 负责。
+- [x] 准备少量真实、可追溯的种子数据。
+- [x] 为领域规则、迁移、Repository 和异常回滚编写测试。
 
 **验收标准**
 
-- [ ] 数据模型可表达一个模型的多种访问方式及各自证据。
-- [ ] 数据库可初始化、升级和重新打开。
-- [ ] Migration 失败不会留下半更新数据库。
-- [ ] 核心领域规则和持久化测试通过。
+- [x] 数据模型可表达一个模型的多种访问方式及各自证据。
+- [ ] 数据库可初始化、升级和重新打开（Rust 测试待 Windows CI 实跑）。
+- [ ] Migration 失败不会留下半更新数据库（待 Rust 测试实跑）。
+- [ ] 核心领域规则和持久化测试通过（Python Schema/种子校验通过；Rust 测试待实跑）。
 
 ### V1-02：模型资源目录 UI
 
 **估算：5–7 个工作日。**
 
-- [ ] 建立首页和模型目录页面。
-- [ ] 建立 Provider 列表及详情页。
-- [ ] 建立 Model 详情页。
-- [ ] 支持按 Provider、访问分类、地区和能力筛选。
-- [ ] 支持模型名称、Provider 名称和标签搜索。
-- [ ] 展示免费访问类型、额度、账号要求和限制。
-- [ ] 展示证据来源、核验时间、地区和信息可信状态。
-- [ ] 明确展示未知、过期、冲突和待核验状态。
-- [ ] 完成中英文界面及空状态、错误状态、加载状态。
-- [ ] 为关键页面建立组件和交互测试。
+- [x] 建立首页和模型目录页面。
+- [x] 建立 Provider 列表及详情页（详情侧栏展示关联 Provider）。
+- [x] 建立 Model 详情页。
+- [x] 支持按 Provider、访问分类、地区和能力筛选。
+- [x] 支持模型名称、Provider 名称和标签搜索（标签搜索待 V1-03 加上个人标签筛选）。
+- [x] 展示免费访问类型、额度、账号要求和限制。
+- [x] 展示证据来源、核验时间、地区和信息可信状态。
+- [x] 明确展示未知、过期、冲突和待核验状态。
+- [x] 完成中英文界面及空状态、错误状态、加载状态。
+- [x] 为关键页面建立组件和交互测试（筛选/分类/证据状态单元测试；完整组件 E2E 待补）。
 
 **验收标准**
 
-- [ ] 用户能从目录进入 Provider 和 Model 详情。
-- [ ] 筛选、搜索和详情展示的数据与领域数据一致。
-- [ ] 不会将 free_web_only、trial 或 local_open_model 误显示为免费 API。
-- [ ] 中英文资源键一致且无空翻译。
+- [ ] 用户能从目录进入 Provider 和 Model 详情（待 Windows 运行验证）。
+- [ ] 筛选、搜索和详情展示的数据与领域数据一致（前端过滤测试通过；IPC 联调待实跑）。
+- [x] 不会将 free_web_only、trial 或 local_open_model 误显示为免费 API。
+- [x] 中英文资源键一致且无空翻译。
 
 ### V1-03：公共目录同步与个人资源库
 
 **估算：4–6 个工作日。**
 
-- [ ] 定义公共目录文件格式和 Schema 版本。
-- [ ] 定义目录 Manifest、版本号、发布时间和文件校验值。
-- [ ] 实现目录下载和 SHA-256 完整性校验。
-- [ ] 实现 Schema 校验和数据完整性检查。
-- [ ] 使用事务更新本地目录。
-- [ ] 同步失败时保留上一个可用版本。
-- [ ] 支持离线读取最近一次成功同步的数据。
-- [ ] 支持手动触发同步并展示同步结果。
-- [ ] 建立收藏、个人备注、标签和默认模型功能。
-- [ ] 公共目录数据与个人数据分离存储。
-- [ ] 覆盖网络失败、文件损坏、版本不兼容和回滚测试。
+- [x] 定义公共目录文件格式和 Schema 版本。
+- [x] 定义目录 Manifest、版本号、发布时间和文件校验值。
+- [x] 实现目录下载和 SHA-256 完整性校验。
+- [x] 实现 Schema 校验和数据完整性检查。
+- [x] 使用事务更新本地目录。
+- [x] 同步失败时保留上一个可用版本。
+- [x] 支持离线读取最近一次成功同步的数据。
+- [x] 支持手动触发同步并展示同步结果。
+- [ ] 建立收藏、个人备注、标签和默认模型功能（收藏/备注/标签已实现，默认模型依赖 Provider 配置）。
+- [x] 公共目录数据与个人数据分离存储。
+- [x] 覆盖网络失败、文件损坏、版本不兼容和回滚测试（测试已编写，待 Rust 实跑）。
 
 **验收标准**
 
-- [ ] 下载文件未经校验不得进入正式目录。
-- [ ] 同步失败不会破坏已有可用数据。
-- [ ] 离线状态下目录和个人收藏可正常读取。
-- [ ] 公共目录更新不会覆盖用户备注、收藏和本地配置。
+- [ ] 下载文件未经校验不得进入正式目录（校验逻辑已实现，待 Rust 测试实跑）。
+- [ ] 同步失败不会破坏已有可用数据（事务逻辑已实现，待 Rust 测试实跑）。
+- [ ] 离线状态下目录和个人收藏可正常读取（待 Windows 运行验证）。
+- [ ] 公共目录更新不会覆盖用户备注、收藏和本地配置（Repository 测试已编写，待 Rust 实跑）。
 
 ### V1-04：Provider 配置与凭据安全
 
@@ -310,10 +310,10 @@ V1.0 发布时，用户应能够：
 
 | 阶段 | 状态 | PR / 证据 | 验收日期 | 备注 |
 | --- | --- | --- | --- | --- |
-| Foundation | IN PROGRESS | `fix/v1-foundation-quality-gates` | — | README 校验已修复；Windows CI 增加可执行文件 Artifact 和 Rust 基线测试；npm lockfile 与 `npm ci` 仍待完成。|
-| V1-01 数据模型与 SQLite | NOT STARTED | — | — | 领域模型和持久化 |
-| V1-02 资源目录 UI | NOT STARTED | — | — | 搜索、筛选和详情 |
-| V1-03 目录同步与个人资源库 | NOT STARTED | — | — | 在线同步、离线缓存 |
+| Foundation | BLOCKED | `fix/v1-foundation-quality-gates`; [审查记录](foundation-review.md) | — | lockfile、`npm ci`、依赖审查、工作流加固和测试约定已完成；阻塞于管理员配置并验证 main 分支保护，以及 Windows CI/Rust 门禁实跑。|
+| V1-01 数据模型与 SQLite | IN PROGRESS | `crates/modelradar-domain`, `crates/modelradar-storage`, `catalog/` | — | 领域类型、Schema/种子/校验器和 SQLite migrations/Repository 已实现；Python 校验与 rustfmt 通过，Rust 测试待具备 MSVC 链接器的 Windows CI 实跑。|
+| V1-02 资源目录 UI | IN PROGRESS | `apps/desktop/src/App.tsx`, `src/catalog-utils.ts` | — | 目录、搜索/筛选、详情、证据、双语与状态提示已实现；`npm ci`、`npm run build`、11 项 Vitest 测试本地通过；IPC 联调待 Windows 运行验证。|
+| V1-03 目录同步与个人资源库 | IN PROGRESS | `crates/modelradar-catalog-sync`, `apps/desktop/src-tauri/src/sync.rs` | — | Manifest/SHA-256/Schema 校验、事务切换与失败保留旧版本、收藏/备注/标签已实现；HTTP 同步与 Rust 测试待 Windows CI 实跑。|
 | V1-04 Provider 与凭据 | NOT STARTED | — | — | Windows Credential Manager |
 | V1-05 模型调用与手动切换 | NOT STARTED | — | — | 首个兼容 Adapter |
 | V1-06 Windows 验证与打包 | NOT STARTED | — | — | 安装包和生命周期 |
@@ -322,6 +322,7 @@ V1.0 发布时，用户应能够：
 ## 8. 相关文档
 
 - [开发实施计划](development-plan.md)
+- [Foundation 审查与决策记录](foundation-review.md)
 - [Windows 打包与发布验证清单](windows-release-checklist.md)
 - [产品范围](product-scope.md)
 - [架构说明](architecture.md)

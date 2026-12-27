@@ -5,12 +5,18 @@ on:
     branches: [main]
     paths:
       - "apps/desktop/**"
+      - "scripts/**"
+      - "docs/**"
       - ".github/workflows/desktop-windows.yml"
+      - ".github/workflows/validate.yml"
   push:
     branches: [main]
     paths:
       - "apps/desktop/**"
+      - "scripts/**"
+      - "docs/**"
       - ".github/workflows/desktop-windows.yml"
+      - ".github/workflows/validate.yml"
   workflow_dispatch:
 
 permissions:
@@ -22,49 +28,55 @@ concurrency:
 
 jobs:
   windows-build:
-    name: Windows x64 compile and test
+    name: Windows x64 quality gates and executable build
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
 
       - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           targets: x86_64-pc-windows-msvc
-          components: rustfmt
+          components: rustfmt, clippy
 
-      - name: Install frontend dependencies
+      - name: Install frontend dependencies from lockfile
         working-directory: apps/desktop
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Build frontend
         working-directory: apps/desktop
         run: npm run build
 
+      - name: Test frontend
+        working-directory: apps/desktop
+        run: npm test
+
       - name: Check Rust formatting
-        run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml --all -- --check
+        run: cargo fmt --all -- --check
 
-      - name: Test Rust application
-        run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --target x86_64-pc-windows-msvc
+      - name: Test Rust workspace
+        run: cargo test --locked --workspace --target x86_64-pc-windows-msvc
 
-      - name: Check Rust application
-        run: cargo check --manifest-path apps/desktop/src-tauri/Cargo.toml --target x86_64-pc-windows-msvc
+      - name: Check Rust workspace
+        run: cargo check --locked --workspace --target x86_64-pc-windows-msvc
 
       - name: Build desktop executable (without installer bundling)
         working-directory: apps/desktop
         run: npm run tauri -- build --no-bundle
 
-      - name: Upload Windows executable
-        uses: actions/upload-artifact@v4
+      - name: Upload Windows executable (not an installer)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: modelradar-windows-x64-executable
+          name: modelradar-windows-x64-executable-no-bundle
           path: apps/desktop/src-tauri/target/release/modelradar-desktop.exe
           if-no-files-found: error
           retention-days: 7

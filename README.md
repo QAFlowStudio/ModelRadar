@@ -48,7 +48,7 @@ The planned technology is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. SQ
 
 ## Repository status
 
-The project is in its engineering foundation stage. The Windows desktop shell is being established. The model catalog, provider adapters, credential management, and Local Model Gateway are not yet available.
+The project is implementing V1.0 in stage order. The Windows desktop shell now includes a local SQLite-backed resource catalog with evidence, bilingual catalog UI, static public catalog verification/sync, and a personal favorites/notes library. Provider API configuration, credential management, model calls, installer packaging, and the Local Model Gateway are not yet available.
 
 The public project website is published through GitHub Pages:
 

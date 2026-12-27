@@ -1,0 +1,23 @@
+[
+  {
+    "access_option_id": "fixture-gpt-4o-mini-web",
+    "model_id": "gpt-4o-mini",
+    "provider_id": "openai",
+    "access_type": "web",
+    "free_type": "free_web_only",
+    "official_url": "https://chatgpt.com/",
+    "api_protocol": null,
+    "base_url": null,
+    "quota": null,
+    "regions": [],
+    "account_requirement": "Web account may be required",
+    "verification_status": "provider_stated",
+    "service_status": "not_checked",
+    "eligibility_status": "conditional",
+    "quota_status": "unknown",
+    "last_verified_at": null,
+    "evidence_ids": [],
+    "confidence": null,
+    "updated_at": "2026-12-27T00:00:00Z"
+  }
+]

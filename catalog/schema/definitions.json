@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qaflowstudio.github.io/ModelRadar/catalog/schema/definitions.json",
+  "title": "ModelRadar catalog shared definitions",
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$",
+      "maxLength": 64
+    },
+    "timestamp": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "accessType": {
+      "type": "string",
+      "enum": ["api", "web", "local_runtime", "desktop_app", "third_party_hosted_api"]
+    },
+    "freeType": {
+      "type": "string",
+      "enum": ["free_tier", "free_limited", "trial", "local_open_model", "free_web_only", "unknown"]
+    },
+    "verificationStatus": {
+      "type": "string",
+      "enum": ["verified", "provider_stated", "unverified", "stale", "disputed"]
+    },
+    "serviceStatus": {
+      "type": "string",
+      "enum": ["available", "degraded", "unavailable", "not_checked", "unknown"]
+    },
+    "eligibilityStatus": {
+      "type": "string",
+      "enum": ["eligible", "ineligible", "conditional", "unknown"]
+    },
+    "quotaStatus": {
+      "type": "string",
+      "enum": ["available", "near_limit", "exhausted", "unknown"]
+    },
+    "apiProtocol": {
+      "type": ["string", "null"],
+      "enum": ["openai_chat", "openai_responses", "anthropic_messages", "custom", null]
+    },
+    "providerStatus": {
+      "type": "string",
+      "enum": ["active", "deprecated", "unknown"]
+    },
+    "modelLifecycleStatus": {
+      "type": "string",
+      "enum": ["active", "deprecated", "retired", "unknown"]
+    },
+    "capability": {
+      "type": "string",
+      "enum": ["chat", "tool_calling", "json_mode", "image_input", "audio_input", "audio_output", "embeddings", "code", "reasoning"]
+    },
+    "evidenceStatus": {
+      "type": "string",
+      "enum": ["verified", "provider_stated", "unverified", "stale", "disputed"]
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": ["official_pricing", "official_docs", "official_announcement", "community", "other_public_source"]
+    },
+    "subjectType": {
+      "type": "string",
+      "enum": ["provider", "model", "access_option"]
+    },
+    "httpsUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "nullableHttpsUrl": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "nullableQuotaAmount": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "quota": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["period", "requests", "tokens", "rpm", "tpm", "reset_timezone", "notes"],
+      "properties": {
+        "period": {
+          "type": "string",
+          "enum": ["daily", "weekly", "monthly", "one_time", "per_minute", "unknown"]
+        },
+        "requests": { "$ref": "#/$defs/nullableQuotaAmount" },
+        "tokens": { "$ref": "#/$defs/nullableQuotaAmount" },
+        "rpm": { "$ref": "#/$defs/nullableQuotaAmount" },
+        "tpm": { "$ref": "#/$defs/nullableQuotaAmount" },
+        "reset_timezone": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

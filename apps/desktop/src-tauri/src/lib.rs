@@ -1,39 +1,33 @@
-use serde::Serialize;
+mod app_state;
+mod bootstrap;
+mod commands;
+mod sync;
 
-#[derive(Serialize)]
-struct AppInfo {
-    name: &'static str,
-    version: &'static str,
-    platform: &'static str,
-}
-
-#[tauri::command]
-fn get_app_info() -> AppInfo {
-    AppInfo {
-        name: "ModelRadar",
-        version: env!("CARGO_PKG_VERSION"),
-        platform: std::env::consts::OS,
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::get_app_info;
-
-    #[test]
-    fn app_info_exposes_package_name_version_and_runtime_platform() {
-        let info = get_app_info();
-
-        assert_eq!(info.name, "ModelRadar");
-        assert_eq!(info.version, env!("CARGO_PKG_VERSION"));
-        assert_eq!(info.platform, std::env::consts::OS);
-    }
-}
+use app_state::AppState;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![get_app_info])
+        .setup(|app| -> Result<(), Box<dyn std::error::Error>> {
+            let data_dir = app.path().app_data_dir()?;
+            let repository =
+                bootstrap::bootstrap_repository(&data_dir).map_err(std::io::Error::other)?;
+            app.manage(AppState::new(
+                repository,
+                commands::resolve_catalog_base_url(),
+            ));
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            commands::get_app_info,
+            commands::catalog_list,
+            commands::catalog_get_detail,
+            commands::catalog_sync_status,
+            commands::catalog_sync_now,
+            commands::library_upsert,
+            commands::library_get,
+            commands::library_list_favorites,
+        ])
         .run(tauri::generate_context!())
         .expect("error while running ModelRadar desktop application");
 }

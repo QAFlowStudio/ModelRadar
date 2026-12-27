@@ -1,0 +1,23 @@
+[
+  {
+    "access_option_id": "fixture-invalid-free-web-api",
+    "model_id": "gpt-4o-mini",
+    "provider_id": "openai",
+    "access_type": "api",
+    "free_type": "free_web_only",
+    "official_url": "https://platform.openai.com/docs/api-reference/chat",
+    "api_protocol": "openai_chat",
+    "base_url": "https://api.openai.com/v1",
+    "quota": null,
+    "regions": [],
+    "account_requirement": null,
+    "verification_status": "unverified",
+    "service_status": "not_checked",
+    "eligibility_status": "unknown",
+    "quota_status": "unknown",
+    "last_verified_at": null,
+    "evidence_ids": [],
+    "confidence": null,
+    "updated_at": "2026-12-27T00:00:00Z"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qaflowstudio.github.io/ModelRadar/catalog/schema/evidence.schema.json",
+  "title": "ModelRadar public evidence catalog",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["evidence_id", "subject_type", "subject_id", "source_url", "source_type", "claim", "evidence_status", "checked_at", "region", "notes"],
+    "properties": {
+      "evidence_id": { "$ref": "definitions.json#/$defs/stableId" },
+      "subject_type": { "$ref": "definitions.json#/$defs/subjectType" },
+      "subject_id": { "$ref": "definitions.json#/$defs/stableId" },
+      "source_url": { "$ref": "definitions.json#/$defs/httpsUrl" },
+      "source_type": { "$ref": "definitions.json#/$defs/sourceType" },
+      "claim": { "type": "string", "minLength": 1, "maxLength": 500 },
+      "evidence_status": { "$ref": "definitions.json#/$defs/evidenceStatus" },
+      "checked_at": { "$ref": "definitions.json#/$defs/timestamp" },
+      "region": { "type": ["string", "null"], "maxLength": 8 },
+      "notes": { "type": ["string", "null"] }
+    }
+  }
+}

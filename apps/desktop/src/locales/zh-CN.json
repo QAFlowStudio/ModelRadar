@@ -2,40 +2,153 @@
   "app": {
     "title": "ModelRadar 桌面版",
     "home": "ModelRadar 首页",
-    "version": "桌面版 · V0.1 基础阶段"
+    "version": "本地桌面版 · V0.1",
+    "nav": {
+      "catalog": "资源目录",
+      "favorites": "我的收藏",
+      "sync": "目录同步"
+    }
   },
   "language": {
     "switchLabel": "切换界面语言"
-  },
-  "hero": {
-    "eyebrow": "让模型接入一目了然",
-    "titleLine1": "找到合适的模型。",
-    "titleLine2": "看清哪些真正免费。",
-    "description": "在一个 Windows 桌面应用中发现 AI 模型接入方式、了解使用限制，并管理自己的模型供应商连接。"
   },
   "runtime": {
     "checking": "正在检查桌面运行环境…",
     "connected": "桌面运行环境已连接",
     "preview": "预览模式 — 请通过 Tauri 桌面应用启动以使用原生 IPC"
   },
-  "features": {
-    "ariaLabel": "产品基础能力",
-    "discover": {
-      "title": "发现",
-      "description": "在统一目录中浏览 API、网页、试用和本地模型接入方式。"
+  "hero": {
+    "eyebrow": "让模型接入一目了然",
+    "titleLine1": "找到合适的模型。",
+    "titleLine2": "看清哪些真正免费。",
+    "description": "浏览可追溯的本地模型接入目录，理解限制与证据新鲜度，并在本机维护个人资源库。"
+  },
+  "catalog": {
+    "title": "资源目录",
+    "subtitle": "内容来自本地 Rust 后端返回的领域数据，界面不写死产品结论。",
+    "searchPlaceholder": "搜索模型或供应商",
+    "resultsCount": "{{count}} 个接入方式",
+    "loading": "正在加载目录…",
+    "empty": "没有符合当前筛选条件的接入方式。",
+    "error": "读取本地目录失败：{{message}}",
+    "filters": {
+      "provider": "供应商",
+      "freeType": "免费分类",
+      "region": "地区",
+      "capability": "能力",
+      "verificationStatus": "核验状态",
+      "all": "全部",
+      "reset": "重置筛选"
     },
-    "verify": {
-      "title": "核验",
-      "description": "查看来源证据、使用资格、额度限制和最近核验时间。"
+    "warnings": {
+      "unverified": "尚未核验",
+      "stale": "证据可能已过期",
+      "disputed": "来源存在冲突",
+      "noEvidence": "尚无已核验证据",
+      "notFreeApi": "未确认为免费 API"
     },
-    "switch": {
-      "title": "切换",
-      "description": "配置自己的模型供应商，并按需选择模型。"
+    "freeType": {
+      "free_tier": "持续免费额度",
+      "free_limited": "限额免费",
+      "trial": "免费试用",
+      "local_open_model": "本地开源模型",
+      "free_web_only": "仅网页端免费",
+      "unknown": "未知 / 待核验"
     },
-    "status": "基础能力建设中"
+    "accessType": {
+      "api": "API",
+      "web": "网页",
+      "local_runtime": "本地运行",
+      "desktop_app": "桌面应用",
+      "third_party_hosted_api": "第三方托管 API"
+    },
+    "verificationStatus": {
+      "verified": "已核验",
+      "provider_stated": "供应商声明",
+      "unverified": "未核验",
+      "stale": "已过期",
+      "disputed": "存在冲突"
+    },
+    "serviceStatus": {
+      "available": "可用",
+      "degraded": "降级",
+      "unavailable": "不可用",
+      "not_checked": "未检查",
+      "unknown": "未知"
+    },
+    "eligibilityStatus": {
+      "eligible": "符合条件",
+      "ineligible": "不符合条件",
+      "conditional": "有条件",
+      "unknown": "未知"
+    },
+    "quotaStatus": {
+      "available": "有额度",
+      "near_limit": "接近上限",
+      "exhausted": "已耗尽",
+      "unknown": "未知"
+    },
+    "capability": {
+      "chat": "对话",
+      "tool_calling": "工具调用",
+      "json_mode": "JSON 模式",
+      "image_input": "图像输入",
+      "audio_input": "音频输入",
+      "audio_output": "音频输出",
+      "embeddings": "向量嵌入",
+      "code": "代码",
+      "reasoning": "推理"
+    },
+    "detail": {
+      "title": "接入方式详情",
+      "selectPrompt": "选择一个接入方式，查看其证据与限制。",
+      "providers": "关联供应商",
+      "accessOptions": "接入方式",
+      "evidence": "来源证据",
+      "quota": "额度",
+      "regions": "适用地区",
+      "unknownRegions": "未知（地区列表为空）",
+      "accountRequirement": "账号要求",
+      "apiProtocol": "API 协议",
+      "baseUrl": "公开 Base URL",
+      "lastVerified": "最近核验",
+      "checkedAt": "核验时间",
+      "source": "来源",
+      "claim": "声明内容",
+      "officialLink": "官方入口",
+      "none": "未记录",
+      "unknown": "未知",
+      "favoriteAdd": "加入收藏",
+      "favoriteRemove": "取消收藏",
+      "noteLabel": "个人备注",
+      "noteSave": "保存备注",
+      "noteSaved": "备注已保存在本机",
+      "tagsLabel": "个人标签（逗号分隔）",
+      "tagsSave": "保存标签",
+      "libraryError": "保存个人资源失败：{{message}}"
+    }
+  },
+  "sync": {
+    "title": "公共目录同步",
+    "now": "立即同步",
+    "syncing": "正在校验 Manifest 与目录文件…",
+    "success": "目录版本 {{version}} 已通过校验并生效。",
+    "failed": "同步失败，已保留原目录。{{message}}",
+    "version": "目录版本",
+    "lastSuccess": "最近成功同步",
+    "never": "内置本地种子目录（尚未在线同步）",
+    "source": "静态目录来源",
+    "offlineHint": "离线时使用最近一次通过校验的本地目录。"
+  },
+  "favorites": {
+    "title": "我的收藏",
+    "empty": "暂无收藏，可在目录中收藏模型。",
+    "viewDetail": "查看详情",
+    "note": "备注",
+    "tags": "标签"
   },
   "footer": {
-    "tagline": "ModelRadar · 以个人使用为先的模型接入管理工具",
-    "status": "V0.1 当前处于桌面基础阶段，模型目录和供应商功能尚未实现。"
+    "tagline": "ModelRadar · 本地优先的模型接入管理工具",
+    "status": "V1-01/V1-02 基础：目录、证据与个人资源库；模型调用尚未实现。"
   }
 }
