@@ -19,6 +19,10 @@ button, a { font: inherit; }
 }
 .topbar, .brand, .runtime-status, .footer { display: flex; align-items: center; justify-content: space-between; }
 .topbar { max-width: 1240px; margin: 0 auto; }
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.language-toggle { border: 1px solid #34435f; border-radius: 99px; padding: 8px 13px; color: #dce7ff; background: rgba(17,27,47,.82); cursor: pointer; font-size: 12px; font-weight: 700; transition: border-color .2s, background .2s; }
+.language-toggle:hover { border-color: #78a9ff; background: rgba(42,104,184,.22); }
+.language-toggle:focus-visible { outline: 2px solid #78a9ff; outline-offset: 3px; }
 .brand { justify-content: flex-start; gap: 11px; color: #f4f7ff; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
 .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: #07131d; background: linear-gradient(135deg,#6ee7d3,#78a9ff); font-weight: 900; }
 .version-tag, .eyebrow, .card-index, .card-state { font-family: "Cascadia Code", Consolas, monospace; letter-spacing: .12em; font-size: 10px; }
