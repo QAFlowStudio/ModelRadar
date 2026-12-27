@@ -1,76 +1,67 @@
 # ModelRadar
 
-**Discover. Monitor. Switch.**
+**Discover. Verify. Manage. Switch.**
 
-ModelRadar is an open-source platform for discovering, verifying, monitoring, comparing, and switching between free and free-tier LLM services.
+ModelRadar is a Windows desktop application for finding and managing AI model access options, with a focus on free tiers, limited free access, trials, web-only services, and local open-weight models.
 
-Its goal is to make free LLM availability understandable and actionable: where a model comes from, what "free" means, who can access it, whether it is currently usable, and when its terms or limits change.
-
-> ModelRadar is not just an API gateway. Resource discovery, evidence-based free-tier classification, and ongoing availability intelligence are first-class product capabilities.
-
-## Product goals
-
-- **Discover** providers and models from official sources and trusted community sources.
-- **Verify** pricing, free quotas, geographic restrictions, account requirements, and API availability.
-- **Monitor** service health, latency, errors, quota signals, and policy changes.
-- **Compare** models by capability, context window, limits, latency, reliability, and access conditions.
-- **Notify** users about newly discovered models, changed terms, outages, recoveries, and better alternatives.
-- **Switch** between providers through a unified interface, with explicit user control and configurable routing.
-
-## What counts as free?
-
-ModelRadar keeps different access models separate instead of labeling everything "free":
-
-| Classification | Meaning |
-| --- | --- |
-| free_tier | An ongoing free allowance with documented limits |
-| free_limited | Free access with strict rate, daily, or monthly limits |
-| trial | Temporary or new-account promotional credits |
-| local_open_model | Open-weight model that can be run locally; compute is not free |
-| free_web_only | Free web/chat access without a supported free API |
-| unknown | Insufficient or conflicting evidence; requires verification |
-
-Every resource should carry its source, evidence, last-checked time, region, and confidence. A temporary trial must never be presented as a permanently free API.
-
-## Initial product scope
-
-1. Provider and model catalog
-2. Evidence-backed free-access classification
-3. Geographic and account eligibility information
-4. Availability and latency monitoring
-5. Change history and user notifications
-6. User-managed API credentials and unified model access
-7. Manual model selection first; configurable automatic routing later
+The goal is to make model access understandable and actionable: where an option comes from, what “free” means, who can use it, what limitations apply, and how to connect through a provider API.
 
 ## Product principles
 
-- Prefer official provider documentation and pricing pages as the source of truth.
-- Show source URLs and verification timestamps for claims that can change.
-- Distinguish provider-reported quotas from limits observed by probes.
-- Never claim a model is available in a region without evidence.
-- Never use a user's credentials for discovery or probing without explicit consent.
-- Do not store API keys in the public catalog or source repository.
-- Do not bypass provider limits, access controls, or terms of service.
-- Fail safely: an unknown status is not the same as available.
+- Keep free API access, free web access, trials, and local compute clearly separated.
+- Attach sources, evidence, region, account requirements, and verification timestamps to changing claims.
+- Treat unknown or conflicting information as unknown; do not overstate availability.
+- Keep the public resource catalog separate from personal provider configuration and credentials.
+- Never use a user's API key for discovery or probing without explicit consent.
+- Do not bypass provider access controls, regional restrictions, rate limits, or terms of service.
 
-## Project status
+## Free-access categories
 
-ModelRadar is in the **foundation and product-definition stage**. The repository currently establishes the product direction; implementation details and compatibility guarantees will be added as they are verified.
+| Category | Meaning |
+| --- | --- |
+| free_tier | Ongoing free allowance with documented limits |
+| free_limited | Free access with strict request, rate, daily, or monthly limits |
+| trial | Temporary, promotional, or new-account trial credits |
+| local_open_model | Open-weight model that can run locally; compute is not free |
+| free_web_only | Free website access without a confirmed free API |
+| unknown | Evidence is missing, stale, or conflicting |
 
-See:
-- [Product scope](docs/product-scope.md)
-- [Architecture](docs/architecture.md)
-- [Roadmap](docs/roadmap.md)
-- [Contributing](CONTRIBUTING.md)
+An access option is separate from a model: the same model may have different API, web, local, or third-party hosted access routes.
 
-## Planned integrations
+## Product direction
 
-The initial design targets provider-neutral APIs and adapters. Potential integrations include OpenAI-compatible APIs, Anthropic-compatible APIs, and local runtimes. Specific clients such as Codex, Claude Code, and OpenCode will only be listed as supported after compatibility tests pass.
+- **V0.1 — Windows desktop manager:** resource catalog, evidence and classification, local cache, personal favorites, provider configuration, and user-controlled model selection inside the app.
+- **V0.2 — Local Model Gateway:** expose selected configured models to compatible local Agent clients through an authenticated loopback API.
+- **Later versions:** richer resource discovery, verification and monitoring, additional provider protocols, and carefully scoped routing features.
+
+Features are delivered incrementally. A roadmap item is not a claim that the feature is already implemented.
+
+## Technology
+
+- Tauri 2
+- React + TypeScript + Vite
+- Rust
+- SQLite for local catalog and user metadata
+- Windows Credential Manager for provider secrets (implementation is planned in V0.1)
+
+## Repository status
+
+The project is in its engineering foundation stage. The Windows desktop shell is being established; the model catalog, provider adapters, credential management, and Gateway are not yet available.
+
+The public project website is published through GitHub Pages:
+
+- [ModelRadar website](https://qaflowstudio.github.io/ModelRadar/)
+- [Development setup](docs/development.md)
+- [GitHub Issues](https://github.com/QAFlowStudio/ModelRadar/issues)
 
 ## Development
 
-The initial implementation direction is a lightweight local-first application with a Python API/service layer and a web-based interface. The exact stack and packaging approach will be finalized in the architecture decision record before implementation.
+See [docs/development.md](docs/development.md) for Windows prerequisites and commands to run the desktop shell.
+
+The desktop application is located in `apps/desktop`.
 
 ## License
 
-No license has been selected yet. Until a license is added, standard copyright restrictions apply to reuse of this repository.
+The project is moving toward a custom license direction: personal use is intended to be free, while enterprise commercial use will be governed by separate authorization terms.
+
+The final license text has not yet been published. Until a LICENSE file is added, no license grant should be inferred; all rights remain reserved. The eventual terms will define personal use, enterprise use, modification, redistribution, and related boundaries explicitly.
