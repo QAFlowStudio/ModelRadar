@@ -50,7 +50,13 @@ The project is in its engineering foundation stage. The Windows desktop shell is
 The public project website is published through GitHub Pages:
 
 - [ModelRadar website](https://qaflowstudio.github.io/ModelRadar/)
+- [Product scope](docs/product-scope.md)
+- [Architecture](docs/architecture.md)
+- [Technical design](docs/technical-design-v0.1.md)
+- [Roadmap](docs/roadmap.md)
 - [Development setup](docs/development.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
 - [GitHub Issues](https://github.com/QAFlowStudio/ModelRadar/issues)
 
 ## Development
