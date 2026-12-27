@@ -65,6 +65,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: modelradar-windows-x64-executable
-          path: apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release/modelradar-desktop.exe
+          path: apps/desktop/src-tauri/target/release/modelradar-desktop.exe
           if-no-files-found: error
           retention-days: 7
