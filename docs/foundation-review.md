@@ -7,7 +7,7 @@
 | Workflow | Triggers | Permissions | Concurrency | Timeout | Artifact |
 | --- | --- | --- | --- | --- | --- |
 | `validate.yml` | push/PR to `main`, `workflow_dispatch` | `contents: read` | `validate-${{ github.ref }}`, cancel in progress | 15 min | none |
-| `desktop-windows.yml` | push/PR to `main` on `apps/desktop/**`, `scripts/**`, `docs/**`, workflow files; `workflow_dispatch` | `contents: read` | `desktop-windows-${{ github.ref }}`, cancel in progress | 40 min | `modelradar-windows-x64-executable-no-bundle` (explicitly not an installer) |
+| `desktop-windows.yml` | push/PR to `main` on `apps/desktop/**`, `scripts/**`, `docs/**`, workflow files; `workflow_dispatch` | `contents: read` | `desktop-windows-${{ github.ref }}`, cancel in progress | 40 min | `modelradar-windows-x64-nsis-installer-unsigned` (NSIS installer + SHA-256, unsigned) |
 | `static.yml` | push to `main` on `website/**`, `catalog/**`, workflow file; `workflow_dispatch` | `contents: read`, `pages: write`, `id-token: write` | `pages`, no cancel | 15 min | Pages deployment from staged `website/` + `catalog/` |
 
 All third-party actions are pinned to full commit SHAs resolved from their upstream tags/branches at review time, with version comments:
@@ -21,7 +21,7 @@ All third-party actions are pinned to full commit SHAs resolved from their upstr
 - `actions/deploy-pages@v5` → `368f82528645a54fb793d4d04e342629a3f51346`
 - `dtolnay/rust-toolchain@stable` → `e3de266d830a87de7ef0d2a8fd0427848d6e58f1`
 
-`desktop-windows.yml` now installs with `npm ci` using the committed lockfile and runs `npm run build`, `npm test`, `cargo fmt --check`, `cargo test`, `cargo check`, and a `--no-bundle` executable build. The artifact name states accurately that it is not an installer.
+`desktop-windows.yml` now installs with `npm ci` using the committed lockfile and runs `npm run build`, `npm test`, `cargo fmt --check`, `cargo test --locked --workspace`, `cargo check --locked --workspace`, an NSIS installer build, and SHA-256 checksum generation. The artifact name states accurately that the installer is unsigned.
 
 ## 2. Dependency review (F-06)
 

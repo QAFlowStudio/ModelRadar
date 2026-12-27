@@ -6,7 +6,9 @@
     "nav": {
       "catalog": "资源目录",
       "favorites": "我的收藏",
-      "sync": "目录同步"
+      "sync": "目录同步",
+      "providers": "供应商配置",
+      "chat": "模型对话"
     }
   },
   "language": {
@@ -147,8 +149,78 @@
     "note": "备注",
     "tags": "标签"
   },
+  "providers": {
+    "title": "供应商连接",
+    "subtitle": "API Key 仅保存在 Windows Credential Manager；SQLite 只保存凭据引用，不保存密钥。",
+    "formTitle": "新增供应商连接",
+    "providerId": "目录中的供应商 ID",
+    "displayName": "显示名称",
+    "baseUrl": "Base URL",
+    "protocol": "API 协议",
+    "allowLocalHttp": "允许 localhost HTTP（仅限本地模型）",
+    "apiKey": "API Key（仅输入一次，不回显）",
+    "enabled": "启用",
+    "save": "保存连接",
+    "saved": "连接已保存，API Key 已存入 Windows Credential Manager。",
+    "delete": "删除",
+    "test": "测试连接",
+    "testing": "正在测试…",
+    "credentialConfigured": "已配置凭据",
+    "credentialMissing": "凭据缺失",
+    "costWarning": "连接测试会由本机直接访问供应商，通常仅调用模型列表接口而不生成文本；测试前请确认供应商计费规则。",
+    "testStatus": {
+      "connected": "连接成功",
+      "authentication_failed": "认证失败 — 请检查 API Key",
+      "forbidden": "供应商拒绝访问",
+      "not_found": "接口或模型不存在",
+      "rate_limited": "触发限流，未自动重试",
+      "server_error": "供应商服务端错误",
+      "timeout": "连接超时",
+      "network_error": "网络不可用"
+    },
+    "validation": {
+      "invalid_url": "请输入合法的绝对 URL。",
+      "https_required": "必须使用 HTTPS；HTTP 仅允许明确授权的 localhost 本地模型。",
+      "unsafe_url": "Base URL 中不得包含凭据、查询参数或片段。",
+      "blocked_host": "私网、回环、链路本地与元数据主机地址被禁止。"
+    },
+    "empty": "尚未配置供应商连接。",
+    "error": "供应商操作失败：{{message}}"
+  },
+  "chat": {
+    "title": "模型对话",
+    "subtitle": "仅支持手动选择模型，不自动路由或自动故障切换。",
+    "config": "供应商连接",
+    "modelId": "模型 ID",
+    "prompt": "消息",
+    "send": "发送",
+    "cancel": "取消",
+    "switchNotice": "切换模型时本机保留当前可见对话上下文，不会自动向新供应商重放历史消息。",
+    "setActive": "设为当前模型",
+    "activeSaved": "当前模型已更新。",
+    "noConfig": "请先添加供应商连接。",
+    "placeholder": "输入消息…",
+    "status": {
+      "idle": "就绪",
+      "streaming": "流式输出中…",
+      "completed": "已完成",
+      "cancelled": "已取消",
+      "failed": "失败"
+    },
+    "errors": {
+      "authentication": "供应商拒绝了 API Key 或认证头。",
+      "forbidden": "供应商拒绝访问该模型或账号。",
+      "rate_limited": "触发供应商限流；未执行自动重试。",
+      "server": "供应商服务端返回错误；未自动切换模型。",
+      "timeout": "供应商请求超时。",
+      "network": "无法连接供应商接口。",
+      "credential_unavailable": "本地凭据不可用，请重新输入 API Key。",
+      "cancelled": "用户已取消请求。",
+      "invalid_config": "供应商配置或响应格式无效。"
+    }
+  },
   "footer": {
     "tagline": "ModelRadar · 本地优先的模型接入管理工具",
-    "status": "V1-01/V1-02 基础：目录、证据与个人资源库；模型调用尚未实现。"
+    "status": "V1.0 实施中：目录、个人资源库、凭据管理与 OpenAI Chat Completions 适配器。"
   }
 }

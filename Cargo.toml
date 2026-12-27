@@ -3,6 +3,9 @@ resolver = "2"
 members = [
     "crates/modelradar-domain",
     "crates/modelradar-storage",
+    "crates/modelradar-catalog-sync",
+    "crates/modelradar-credentials",
+    "crates/modelradar-runtime",
     "apps/desktop/src-tauri",
 ]
 

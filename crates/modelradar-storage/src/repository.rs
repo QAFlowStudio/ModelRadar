@@ -1,10 +1,11 @@
 use std::path::Path;
 
 use modelradar_domain::{
-    validate_catalog, AccessOption, AccessType, ApiProtocol, Capability, Catalog, CatalogDetail,
-    CatalogListItem, CatalogQuery, ChangelogEntry, EligibilityStatus, EvidenceRecord,
-    EvidenceStatus, FreeType, Model, ModelLifecycleStatus, Provider, ProviderStatus, QuotaStatus,
-    ServiceStatus, SourceType, SubjectType, VerificationStatus,
+    validate_catalog, AccessOption, AccessType, ActiveModelRef, ApiProtocol, Capability, Catalog,
+    CatalogDetail, CatalogListItem, CatalogQuery, ChangelogEntry, EligibilityStatus,
+    EvidenceRecord, EvidenceStatus, FreeType, Model, ModelLifecycleStatus, Provider,
+    ProviderConfig, ProviderStatus, QuotaStatus, ServiceStatus, SourceType, SubjectType,
+    VerificationStatus,
 };
 use rusqlite::{params, params_from_iter, Connection, OptionalExtension, Row};
 use serde::de::DeserializeOwned;
@@ -544,4 +545,109 @@ impl CatalogRepository {
         )?;
         Ok(())
     }
+
+    pub fn list_provider_configs(&self) -> Result<Vec<ProviderConfig>, StorageError> {
+        let mut stmt = self.conn.prepare(
+            "SELECT config_id, provider_id, display_name, base_url, protocol, credential_ref,
+                    enabled, created_at, updated_at
+             FROM provider_configs ORDER BY display_name, config_id",
+        )?;
+        Ok(stmt
+            .query_map([], row_provider_config)?
+            .collect::<Result<Vec<_>, _>>()?)
+    }
+
+    pub fn get_provider_config(
+        &self,
+        config_id: &str,
+    ) -> Result<Option<ProviderConfig>, StorageError> {
+        Ok(self
+            .conn
+            .query_row(
+                "SELECT config_id, provider_id, display_name, base_url, protocol, credential_ref,
+                        enabled, created_at, updated_at
+                 FROM provider_configs WHERE config_id = ?1",
+                params![config_id],
+                row_provider_config,
+            )
+            .optional()?)
+    }
+
+    pub fn upsert_provider_config(&self, config: &ProviderConfig) -> Result<(), StorageError> {
+        self.conn.execute(
+            "INSERT INTO provider_configs (config_id, provider_id, display_name, base_url, protocol,
+                 credential_ref, enabled, created_at, updated_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+             ON CONFLICT(config_id) DO UPDATE SET
+                 display_name = excluded.display_name,
+                 base_url = excluded.base_url,
+                 protocol = excluded.protocol,
+                 credential_ref = excluded.credential_ref,
+                 enabled = excluded.enabled,
+                 updated_at = excluded.updated_at",
+            params![
+                config.config_id,
+                config.provider_id,
+                config.display_name,
+                config.base_url,
+                to_json(&config.protocol)?,
+                config.credential_ref,
+                i64::from(config.enabled),
+                config.created_at,
+                config.updated_at,
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn delete_provider_config(&self, config_id: &str) -> Result<bool, StorageError> {
+        let removed = self.conn.execute(
+            "DELETE FROM provider_configs WHERE config_id = ?1",
+            params![config_id],
+        )?;
+        Ok(removed > 0)
+    }
+
+    pub fn get_active_model(&self) -> Result<Option<ActiveModelRef>, StorageError> {
+        Ok(self
+            .conn
+            .query_row(
+                "SELECT provider_config_id, model_id FROM active_model WHERE id = 1",
+                [],
+                |row| {
+                    Ok(ActiveModelRef {
+                        provider_config_id: row.get(0)?,
+                        model_id: row.get(1)?,
+                    })
+                },
+            )
+            .optional()?)
+    }
+
+    pub fn set_active_model(&self, active: &ActiveModelRef) -> Result<(), StorageError> {
+        self.conn.execute(
+            "INSERT INTO active_model (id, provider_config_id, model_id, updated_at)
+             VALUES (1, ?1, ?2, CURRENT_TIMESTAMP)
+             ON CONFLICT(id) DO UPDATE SET
+                 provider_config_id = excluded.provider_config_id,
+                 model_id = excluded.model_id,
+                 updated_at = excluded.updated_at",
+            params![active.provider_config_id, active.model_id],
+        )?;
+        Ok(())
+    }
+}
+
+fn row_provider_config(row: &Row<'_>) -> Result<ProviderConfig, rusqlite::Error> {
+    Ok(ProviderConfig {
+        config_id: row.get(0)?,
+        provider_id: row.get(1)?,
+        display_name: row.get(2)?,
+        base_url: row.get(3)?,
+        protocol: from_json(&row.get::<_, String>(4)?).unwrap_or(ApiProtocol::OpenaiChat),
+        credential_ref: row.get(5)?,
+        enabled: row.get::<_, i64>(6)? != 0,
+        created_at: row.get(7)?,
+        updated_at: row.get(8)?,
+    })
 }

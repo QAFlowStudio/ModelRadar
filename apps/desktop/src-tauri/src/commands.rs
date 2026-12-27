@@ -1,6 +1,16 @@
-use modelradar_domain::{CatalogDetail, CatalogListItem, CatalogQuery};
+use std::collections::hash_map::DefaultHasher;
+use std::hash::{Hash, Hasher};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+use modelradar_credentials::{validate_api_key, CredentialRef, CredentialStore};
+use modelradar_domain::{
+    validate_provider_config_draft, ActiveModelRef, CatalogDetail, CatalogListItem, CatalogQuery,
+    ProviderConfig, ProviderConfigDraft, ProviderConfigView,
+};
+use modelradar_runtime::{ChatRequest, ChatResponse, ConnectionStatus, StreamEvent};
 use modelradar_storage::{CatalogSyncState, LibraryItem, LibraryTarget};
 use serde::Serialize;
+use tauri::ipc::Channel;
 use tauri::State;
 
 use crate::app_state::AppState;
@@ -132,6 +142,237 @@ pub fn library_list_favorites(state: State<'_, AppState>) -> Result<Vec<LibraryI
         .map_err(|_| "Local database is busy".to_owned())?;
     repo.list_favorites()
         .map_err(|err| format!("library_list_failed: {err}"))
+}
+
+fn to_view(config: &ProviderConfig, has_credential: bool) -> ProviderConfigView {
+    ProviderConfigView {
+        config_id: config.config_id.clone(),
+        provider_id: config.provider_id.clone(),
+        display_name: config.display_name.clone(),
+        base_url: config.base_url.clone(),
+        protocol: config.protocol,
+        enabled: config.enabled,
+        has_credential,
+        updated_at: config.updated_at.clone(),
+    }
+}
+
+fn new_config_id(draft: &ProviderConfigDraft) -> String {
+    let mut hasher = DefaultHasher::new();
+    draft.provider_id.hash(&mut hasher);
+    draft.base_url.hash(&mut hasher);
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|value| value.as_nanos())
+        .unwrap_or_default();
+    nanos.hash(&mut hasher);
+    format!("cfg-{:016x}", hasher.finish())
+}
+
+#[tauri::command]
+pub fn provider_config_list(state: State<'_, AppState>) -> Result<Vec<ProviderConfigView>, String> {
+    let configs = {
+        let repo = state
+            .repository
+            .lock()
+            .map_err(|_| "Local database is busy".to_owned())?;
+        repo.list_provider_configs()
+            .map_err(|err| format!("provider_config_list_failed: {err}"))?
+    };
+    let mut views = Vec::new();
+    for config in configs {
+        let has_credential = match CredentialRef::for_provider_config(&config.config_id) {
+            Ok(reference) => state
+                .credentials
+                .exists(&reference)
+                .map_err(|err| err.user_message)?,
+            Err(err) => return Err(err.user_message),
+        };
+        views.push(to_view(&config, has_credential));
+    }
+    Ok(views)
+}
+
+#[tauri::command]
+pub fn provider_config_save(
+    draft: ProviderConfigDraft,
+    api_key: String,
+    enabled: bool,
+    state: State<'_, AppState>,
+) -> Result<ProviderConfigView, String> {
+    let canonical_url = validate_provider_config_draft(&draft).map_err(|errors| {
+        errors
+            .into_iter()
+            .map(|error| error.message)
+            .collect::<Vec<_>>()
+            .join("; ")
+    })?;
+    let secret = validate_api_key(&api_key).map_err(|err| err.user_message)?;
+    let config_id = new_config_id(&draft);
+    let reference =
+        CredentialRef::for_provider_config(&config_id).map_err(|err| err.user_message)?;
+
+    // Write OS credential first, then metadata; compensate if metadata persistence fails.
+    state
+        .credentials
+        .set(&reference, &secret)
+        .map_err(|err| err.user_message)?;
+
+    let now = crate::sync::now_rfc3339();
+    let config = ProviderConfig {
+        config_id: config_id.clone(),
+        provider_id: draft.provider_id.clone(),
+        display_name: draft.display_name.trim().to_owned(),
+        base_url: canonical_url,
+        protocol: draft.protocol,
+        credential_ref: reference.as_str().to_owned(),
+        enabled,
+        created_at: now.clone(),
+        updated_at: now,
+    };
+    let save_result = state
+        .repository
+        .lock()
+        .map_err(|_| "Local database is busy".to_owned())
+        .and_then(|repo| {
+            repo.upsert_provider_config(&config)
+                .map_err(|err| err.to_string())
+        });
+    if let Err(err) = save_result {
+        let _ = state.credentials.delete(&reference);
+        return Err(format!("Unable to save provider configuration: {err}"));
+    }
+    Ok(to_view(&config, true))
+}
+
+#[tauri::command]
+pub fn provider_config_delete(config_id: String, state: State<'_, AppState>) -> Result<(), String> {
+    let reference =
+        CredentialRef::for_provider_config(&config_id).map_err(|err| err.user_message)?;
+    let removed = {
+        let repo = state
+            .repository
+            .lock()
+            .map_err(|_| "Local database is busy".to_owned())?;
+        repo.delete_provider_config(&config_id)
+            .map_err(|err| format!("provider_config_delete_failed: {err}"))?
+    };
+    if !removed {
+        return Err("Provider configuration was not found.".to_owned());
+    }
+    state.credentials.delete(&reference).map_err(|err| {
+        format!(
+            "Configuration deleted, but credential cleanup failed: {}",
+            err.user_message
+        )
+    })?;
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn provider_test_connection(
+    config_id: String,
+    state: State<'_, AppState>,
+) -> Result<ConnectionStatus, String> {
+    let config = {
+        let repo = state
+            .repository
+            .lock()
+            .map_err(|_| "Local database is busy".to_owned())?;
+        repo.get_provider_config(&config_id)
+            .map_err(|err| format!("provider_config_get_failed: {err}"))?
+    };
+    let config = config.ok_or_else(|| "Provider configuration was not found.".to_owned())?;
+    let runtime = state.runtime.clone();
+    let credentials = state.credentials.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        runtime.test_connection(&config, credentials.as_ref())
+    })
+    .await
+    .map_err(|_| "Connection test task failed to complete".to_owned())?
+    .map_err(|err| format!("{} ({})", err.user_message, err.safe_diagnostic))
+}
+
+#[tauri::command]
+pub fn model_get_active(state: State<'_, AppState>) -> Result<Option<ActiveModelRef>, String> {
+    let repo = state
+        .repository
+        .lock()
+        .map_err(|_| "Local database is busy".to_owned())?;
+    repo.get_active_model()
+        .map_err(|err| format!("active_model_get_failed: {err}"))
+}
+
+#[tauri::command]
+pub fn model_set_active(active: ActiveModelRef, state: State<'_, AppState>) -> Result<(), String> {
+    let repo = state
+        .repository
+        .lock()
+        .map_err(|_| "Local database is busy".to_owned())?;
+    repo.set_active_model(&active)
+        .map_err(|err| format!("active_model_set_failed: {err}"))
+}
+
+fn load_chat_config(config_id: &str, state: &AppState) -> Result<ProviderConfig, String> {
+    let repo = state
+        .repository
+        .lock()
+        .map_err(|_| "Local database is busy".to_owned())?;
+    repo.get_provider_config(config_id)
+        .map_err(|err| format!("provider_config_get_failed: {err}"))?
+        .ok_or_else(|| "Provider configuration was not found.".to_owned())
+}
+
+#[tauri::command]
+pub async fn model_chat(
+    config_id: String,
+    request: ChatRequest,
+    state: State<'_, AppState>,
+) -> Result<ChatResponse, String> {
+    let config = load_chat_config(&config_id, &state)?;
+    let runtime = state.runtime.clone();
+    let credentials = state.credentials.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        runtime.chat(&config, &request, credentials.as_ref())
+    })
+    .await
+    .map_err(|_| "Model call task failed to complete".to_owned())?
+    .map_err(|err| format!("{} ({})", err.user_message, err.safe_diagnostic))
+}
+
+#[tauri::command]
+pub async fn model_chat_stream(
+    config_id: String,
+    request: ChatRequest,
+    channel: Channel<StreamEvent>,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    let config = load_chat_config(&config_id, &state)?;
+    let runtime = state.runtime.clone();
+    let credentials = state.credentials.clone();
+    let cancel = state.cancels.register(request.request_id.clone());
+    let request_id = request.request_id.clone();
+
+    let result = tauri::async_runtime::spawn_blocking(move || {
+        runtime.stream_chat(
+            &config,
+            &request,
+            credentials.as_ref(),
+            &cancel,
+            &mut |event| {
+                let _ = channel.send(event);
+            },
+        )
+    })
+    .await
+    .map_err(|_| "Model streaming task failed to complete".to_owned())?;
+    state.cancels.unregister(&request_id);
+    result.map_err(|err| format!("{} ({})", err.user_message, err.safe_diagnostic))
+}
+
+#[tauri::command]
+pub fn model_chat_cancel(request_id: String, state: State<'_, AppState>) -> Result<bool, String> {
+    Ok(state.cancels.cancel(&request_id))
 }
 
 pub fn resolve_catalog_base_url() -> String {

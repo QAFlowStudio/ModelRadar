@@ -20,5 +20,7 @@ serde_json.workspace = true
 modelradar-domain = { path = "../../../crates/modelradar-domain" }
 modelradar-storage = { path = "../../../crates/modelradar-storage" }
 modelradar-catalog-sync = { path = "../../../crates/modelradar-catalog-sync" }
+modelradar-credentials = { path = "../../../crates/modelradar-credentials" }
+modelradar-runtime = { path = "../../../crates/modelradar-runtime" }
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "blocking"] }
 chrono = { version = "0.4", features = ["clock"] }

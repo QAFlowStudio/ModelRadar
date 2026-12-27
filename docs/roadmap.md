@@ -141,57 +141,57 @@ V1.0 发布时，用户应能够：
 
 **估算：5–7 个工作日。**
 
-- [ ] 建立 Provider 配置页面。
-- [ ] 支持配置 Provider 名称、Base URL、API 协议和启用状态。
-- [ ] 校验 URL、协议和必填配置。
-- [ ] 使用 Windows Credential Manager 保存 API Key。
-- [ ] SQLite 和普通配置文件只保存凭据引用，不保存明文密钥。
-- [ ] 凭据读取和调用仅在 Rust 侧完成。
-- [ ] 提供用户主动发起的连接测试。
-- [ ] 对日志、错误信息、诊断信息和崩溃信息进行密钥脱敏。
-- [ ] 处理密钥缺失、权限失败、更新和删除。
-- [ ] 明确卸载、重装和用户主动清理时的凭据生命周期。
-- [ ] 建立凭据读写、脱敏和权限失败测试。
+- [x] 建立 Provider 配置页面。
+- [x] 支持配置 Provider 名称、Base URL、API 协议和启用状态。
+- [x] 校验 URL、协议和必填配置。
+- [x] 使用 Windows Credential Manager 保存 API Key。
+- [x] SQLite 和普通配置文件只保存凭据引用，不保存明文密钥。
+- [x] 凭据读取和调用仅在 Rust 侧完成。
+- [x] 提供用户主动发起的连接测试（含费用提示确认）。
+- [x] 对日志、错误信息、诊断信息和崩溃信息进行密钥脱敏。
+- [x] 处理密钥缺失、权限失败、更新和删除。
+- [ ] 明确卸载、重装和用户主动清理时的凭据生命周期（待策略决策与文档确认）。
+- [x] 建立凭据读写、脱敏和权限失败测试（待 Windows CI 实跑）。
 
 **验收标准**
 
-- [ ] 明文 API Key 不进入 SQLite、普通配置文件或日志。
-- [ ] 用户可以新增、更新、测试和删除 Provider 凭据。
-- [ ] 凭据访问失败时给出可理解错误，不泄露密钥。
-- [ ] 安全测试覆盖日志、异常和诊断路径。
+- [ ] 明文 API Key 不进入 SQLite、普通配置文件或日志（代码边界已建立，待实机扫描验证）。
+- [ ] 用户可以新增、更新、测试和删除 Provider 凭据（待 Windows 运行验证）。
+- [x] 凭据访问失败时给出可理解错误，不泄露密钥。
+- [ ] 安全测试覆盖日志、异常和诊断路径（Rust 测试待实跑）。
 
 ### V1-05：模型调用与手动切换
 
 **估算：7–10 个工作日。**
 
-- [ ] 定义 Provider Adapter 接口。
-- [ ] 建立 Provider Registry 和 Model Runtime。
-- [ ] 实现首个 OpenAI Chat Completions Compatible Adapter。
-- [ ] 统一消息、请求参数、响应和错误结构。
-- [ ] 支持普通响应和流式响应。
-- [ ] 支持取消正在执行的请求。
-- [ ] 正确处理 401、403、404、429、5xx、超时和网络中断。
-- [ ] 建立内置模型对话页面。
-- [ ] 展示当前 Provider、Model 和连接状态。
-- [ ] 支持用户手动切换模型。
-- [ ] 切换模型时明确提示上下文是否保留及其限制。
-- [ ] 为 Adapter 建立契约测试和模拟服务测试。
+- [x] 定义 Provider Adapter 接口。
+- [x] 建立 Provider Registry 和 Model Runtime。
+- [x] 实现首个 OpenAI Chat Completions Compatible Adapter。
+- [x] 统一消息、请求参数、响应和错误结构。
+- [x] 支持普通响应和流式响应。
+- [x] 支持取消正在执行的请求。
+- [x] 正确处理 401、403、404、429、5xx、超时和网络中断。
+- [x] 建立内置模型对话页面。
+- [x] 展示当前 Provider、Model 和连接状态。
+- [x] 支持用户手动切换模型。
+- [x] 切换模型时明确提示上下文是否保留及其限制。
+- [x] 为 Adapter 建立契约测试和模拟服务测试（待 Windows CI 实跑）。
 - [ ] 使用真实服务完成受控联调；测试密钥不得进入仓库和日志。
 
 **验收标准**
 
-- [ ] 至少一个兼容 Provider 可完成连接测试和真实对话。
-- [ ] 流式输出、取消和错误提示行为正确。
-- [ ] 用户可以手动切换模型，界面状态与实际请求一致。
-- [ ] Adapter 契约测试通过，密钥无泄露。
+- [ ] 至少一个兼容 Provider 可完成连接测试和真实对话（需用户提供授权测试账号）。
+- [ ] 流式输出、取消和错误提示行为正确（Mock 测试已写，待 Rust 实跑）。
+- [ ] 用户可以手动切换模型，界面状态与实际请求一致（待 Windows 运行验证）。
+- [ ] Adapter 契约测试通过，密钥无泄露（待 Rust 实跑与日志扫描）。
 
 ### V1-06：质量验证与 Windows 打包
 
 **估算：5–8 个工作日。**
 
-- [ ] 完成单元测试、集成测试、Adapter 契约测试和前端交互测试。
-- [ ] 完成 Windows x64 构建。
-- [ ] 启用 Tauri bundler，产出首发 NSIS 安装包。
+- [x] 完成单元测试、集成测试、Adapter 契约测试和前端交互测试（已编写，待 Windows CI 实跑）。
+- [ ] 完成 Windows x64 构建（CI 配置已就绪，待实跑）。
+- [x] 启用 Tauri bundler，产出首发 NSIS 安装包（未签名，待 CI 实跑确认）。
 - [ ] 评估并验证 MSI 包；不将尚未验证的格式列为正式支持。
 - [ ] 验证 Windows 10/11 x64 安装、启动、升级、卸载和重装。
 - [ ] 验证干净用户环境、非管理员用户和中文/空格路径。
@@ -314,9 +314,9 @@ V1.0 发布时，用户应能够：
 | V1-01 数据模型与 SQLite | IN PROGRESS | `crates/modelradar-domain`, `crates/modelradar-storage`, `catalog/` | — | 领域类型、Schema/种子/校验器和 SQLite migrations/Repository 已实现；Python 校验与 rustfmt 通过，Rust 测试待具备 MSVC 链接器的 Windows CI 实跑。|
 | V1-02 资源目录 UI | IN PROGRESS | `apps/desktop/src/App.tsx`, `src/catalog-utils.ts` | — | 目录、搜索/筛选、详情、证据、双语与状态提示已实现；`npm ci`、`npm run build`、11 项 Vitest 测试本地通过；IPC 联调待 Windows 运行验证。|
 | V1-03 目录同步与个人资源库 | IN PROGRESS | `crates/modelradar-catalog-sync`, `apps/desktop/src-tauri/src/sync.rs` | — | Manifest/SHA-256/Schema 校验、事务切换与失败保留旧版本、收藏/备注/标签已实现；HTTP 同步与 Rust 测试待 Windows CI 实跑。|
-| V1-04 Provider 与凭据 | NOT STARTED | — | — | Windows Credential Manager |
-| V1-05 模型调用与手动切换 | NOT STARTED | — | — | 首个兼容 Adapter |
-| V1-06 Windows 验证与打包 | NOT STARTED | — | — | 安装包和生命周期 |
+| V1-04 Provider 与凭据 | IN PROGRESS | `crates/modelradar-credentials`, `crates/modelradar-domain/src/provider_config.rs` | — | Windows Credential Manager FFI、脱敏、生命周期补偿与配置 UI 已实现；Rust 测试与真实 Windows 凭据存储待 CI/实机验证。|
+| V1-05 模型调用与手动切换 | IN PROGRESS | `crates/modelradar-runtime`, `apps/desktop/src/provider-utils.ts` | — | 统一契约、OpenAI Chat Completions Adapter、流式/取消/错误映射、Mock 契约测试与对话 UI 已实现；Rust 测试与真实联调待验证。|
+| V1-06 Windows 验证与打包 | IN PROGRESS | `tauri.conf.json`, `.github/workflows/desktop-windows.yml` | — | 已启用 NSIS 打包并生成 SHA-256；未签名，干净 Windows 安装/升级/卸载与签名仍需实机验收。|
 | V1-07 Beta 与正式发布 | NOT STARTED | — | — | V1.0 发布门槛 |
 
 ## 8. 相关文档

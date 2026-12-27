@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   windows-build:
-    name: Windows x64 quality gates and executable build
+    name: Windows x64 quality gates and NSIS installer build
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
@@ -69,14 +69,25 @@ jobs:
       - name: Check Rust workspace
         run: cargo check --locked --workspace --target x86_64-pc-windows-msvc
 
-      - name: Build desktop executable (without installer bundling)
+      - name: Build Windows NSIS installer
         working-directory: apps/desktop
-        run: npm run tauri -- build --no-bundle
+        run: npm run tauri -- build
 
-      - name: Upload Windows executable (not an installer)
+      - name: Generate installer SHA-256 checksum
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem "apps/desktop/src-tauri/target/release/bundle/nsis/*.exe" | Select-Object -First 1
+          if (-not $installer) { throw "NSIS installer was not produced" }
+          $hash = (Get-FileHash -Algorithm SHA256 -Path $installer.FullName).Hash.ToLowerInvariant()
+          "$hash  $($installer.Name)" | Set-Content -Path "installer.sha256" -Encoding utf8
+          Get-Content "installer.sha256"
+
+      - name: Upload Windows NSIS installer and checksum (unsigned build)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: modelradar-windows-x64-executable-no-bundle
-          path: apps/desktop/src-tauri/target/release/modelradar-desktop.exe
+          name: modelradar-windows-x64-nsis-installer-unsigned
+          path: |
+            apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+            installer.sha256
           if-no-files-found: error
           retention-days: 7

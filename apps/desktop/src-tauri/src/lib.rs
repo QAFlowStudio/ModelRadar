@@ -15,6 +15,8 @@ pub fn run() {
             app.manage(AppState::new(
                 repository,
                 commands::resolve_catalog_base_url(),
+                app_state::default_credential_store(),
+                app_state::default_runtime(),
             ));
             Ok(())
         })
@@ -27,6 +29,15 @@ pub fn run() {
             commands::library_upsert,
             commands::library_get,
             commands::library_list_favorites,
+            commands::provider_config_list,
+            commands::provider_config_save,
+            commands::provider_config_delete,
+            commands::provider_test_connection,
+            commands::model_get_active,
+            commands::model_set_active,
+            commands::model_chat,
+            commands::model_chat_stream,
+            commands::model_chat_cancel,
         ])
         .run(tauri::generate_context!())
         .expect("error while running ModelRadar desktop application");

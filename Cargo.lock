@@ -1870,12 +1870,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "modelradar-credentials"
+version = "0.1.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "modelradar-desktop"
 version = "0.1.0"
 dependencies = [
  "chrono",
  "modelradar-catalog-sync",
+ "modelradar-credentials",
  "modelradar-domain",
+ "modelradar-runtime",
  "modelradar-storage",
  "reqwest 0.12.28",
  "serde",
@@ -1888,6 +1897,18 @@ dependencies = [
 name = "modelradar-domain"
 version = "0.1.0"
 dependencies = [
+ "serde",
+ "serde_json",
+ "url",
+]
+
+[[package]]
+name = "modelradar-runtime"
+version = "0.1.0"
+dependencies = [
+ "modelradar-credentials",
+ "modelradar-domain",
+ "reqwest 0.12.28",
  "serde",
  "serde_json",
 ]

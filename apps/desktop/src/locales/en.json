@@ -6,7 +6,9 @@
     "nav": {
       "catalog": "Catalog",
       "favorites": "Favorites",
-      "sync": "Sync"
+      "sync": "Sync",
+      "providers": "Providers",
+      "chat": "Chat"
     }
   },
   "language": {
@@ -147,8 +149,78 @@
     "note": "Note",
     "tags": "Tags"
   },
+  "providers": {
+    "title": "Provider connections",
+    "subtitle": "API keys are stored only in Windows Credential Manager; SQLite keeps a reference, never the secret.",
+    "formTitle": "Add a provider connection",
+    "providerId": "Catalog provider ID",
+    "displayName": "Display name",
+    "baseUrl": "Base URL",
+    "protocol": "API protocol",
+    "allowLocalHttp": "Allow localhost HTTP (local model only)",
+    "apiKey": "API key (entered once, never echoed)",
+    "enabled": "Enabled",
+    "save": "Save connection",
+    "saved": "Connection saved. API key stored in Windows Credential Manager.",
+    "delete": "Delete",
+    "test": "Test connection",
+    "testing": "Testing…",
+    "credentialConfigured": "Credential configured",
+    "credentialMissing": "Credential missing",
+    "costWarning": "A connection test contacts the provider directly from this device. It normally lists models rather than generating text; check your provider's pricing before testing.",
+    "testStatus": {
+      "connected": "Connected",
+      "authentication_failed": "Authentication failed — check the API key",
+      "forbidden": "Access forbidden by provider",
+      "not_found": "Endpoint or model not found",
+      "rate_limited": "Rate limited; no automatic retry",
+      "server_error": "Provider server error",
+      "timeout": "Connection timed out",
+      "network_error": "Network unavailable"
+    },
+    "validation": {
+      "invalid_url": "Enter a valid absolute URL.",
+      "https_required": "HTTPS is required; HTTP only for explicitly authorized localhost models.",
+      "unsafe_url": "Do not embed credentials, query strings or fragments in the Base URL.",
+      "blocked_host": "Private, loopback, link-local and metadata hosts are blocked."
+    },
+    "empty": "No provider connections configured yet.",
+    "error": "Provider operation failed: {{message}}"
+  },
+  "chat": {
+    "title": "Model conversation",
+    "subtitle": "Manual model selection only. No automatic routing or failover.",
+    "config": "Provider connection",
+    "modelId": "Model ID",
+    "prompt": "Message",
+    "send": "Send",
+    "cancel": "Cancel",
+    "switchNotice": "Switching models keeps the visible conversation context locally; it is not automatically replayed to the new provider.",
+    "setActive": "Set as active model",
+    "activeSaved": "Active model updated.",
+    "noConfig": "Add a provider connection first.",
+    "placeholder": "Type a message…",
+    "status": {
+      "idle": "Ready",
+      "streaming": "Streaming…",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "failed": "Failed"
+    },
+    "errors": {
+      "authentication": "Provider rejected the API key or authentication header.",
+      "forbidden": "Provider denied access to this model or account.",
+      "rate_limited": "Provider rate limit reached; no automatic retry was performed.",
+      "server": "Provider server returned an error; no automatic model switch was performed.",
+      "timeout": "Provider request timed out.",
+      "network": "Unable to reach the provider endpoint.",
+      "credential_unavailable": "Stored credential is unavailable; re-enter the API key.",
+      "cancelled": "Request cancelled by user.",
+      "invalid_config": "Provider configuration or response is invalid."
+    }
+  },
   "footer": {
     "tagline": "ModelRadar · Local-first model access manager",
-    "status": "V1-01/V1-02 foundation: catalog, evidence and personal library; provider calls are not implemented yet."
+    "status": "V1.0 implementation in progress: catalog, personal library, credential management and OpenAI Chat Completions adapter."
   }
 }

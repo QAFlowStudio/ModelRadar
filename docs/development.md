@@ -53,7 +53,7 @@ cargo fmt --all -- --check
 cargo test --locked --workspace
 cargo check --locked --workspace
 cd apps/desktop
-npm run tauri -- build --no-bundle
+npm run tauri -- build
 ```
 
 From the repository root:
@@ -63,7 +63,7 @@ python scripts/validate_docs.py
 python scripts/validate_catalog.py
 ```
 
-The current Windows CI compiles the executable **without installer bundling** (`--no-bundle`) and uploads it as `modelradar-windows-x64-executable-no-bundle`. It is not an installable package; installer packaging and code signing are tracked in V1-06.
+Windows CI builds the NSIS installer (`bundle.targets = ["nsis"]`), computes SHA-256, and uploads `modelradar-windows-x64-nsis-installer-unsigned`. The artifact is **unsigned** until code signing is configured; clean Windows install/upgrade/uninstall verification is still tracked in V1-06 and must not be inferred from a successful CI build.
 
 ### Test layout and naming conventions
 
@@ -71,7 +71,7 @@ The current Windows CI compiles the executable **without installer bundling** (`
 | --- | --- | --- | --- |
 | Docs and localization | `scripts/validate_docs.py` | CI gate | `python scripts/validate_docs.py` |
 | Catalog schema and seed | `scripts/validate_catalog.py`, `catalog/schema/*.json` | CI gate | `python scripts/validate_catalog.py` |
-| Rust unit and integration | `apps/desktop/src-tauri/src/**/tests.rs`, `apps/desktop/src-tauri/tests/*.rs` | `#[test]` / `#[tokio::test]`, descriptive `snake_case` names | `cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml` |
+| Rust unit and integration | `crates/*/src/*.rs`, `apps/desktop/src-tauri/src/*.rs` | `#[test]`, descriptive `snake_case` names | `cargo test --locked --workspace` |
 | Frontend unit and interaction | `apps/desktop/src/**/*.test.ts(x)` | Vitest `*.test.ts(x)` | `npm test` |
 | Contract | `apps/desktop/src-tauri/tests/` and `catalog/fixtures/` | `*_contract.rs`, valid/invalid JSON fixtures | `cargo test` + `python scripts/validate_catalog.py` |
 | Windows E2E / manual acceptance | `docs/windows-release-checklist.md` | documented scenario and evidence | manual in a clean Windows environment |

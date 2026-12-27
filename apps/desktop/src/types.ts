@@ -209,3 +209,80 @@ export type AppInfo = {
   version: string;
   platform: string;
 };
+
+export type ProviderConfigDraft = {
+  provider_id: string;
+  display_name: string;
+  base_url: string;
+  protocol: ApiProtocol;
+  allow_local_http: boolean;
+};
+
+export type ProviderConfigView = {
+  config_id: string;
+  provider_id: string;
+  display_name: string;
+  base_url: string;
+  protocol: ApiProtocol;
+  enabled: boolean;
+  has_credential: boolean;
+  updated_at: string;
+};
+
+export type ConnectionStatus =
+  | "connected"
+  | "authentication_failed"
+  | "forbidden"
+  | "not_found"
+  | "rate_limited"
+  | "server_error"
+  | "timeout"
+  | "network_error";
+
+export type ChatRole = "system" | "user" | "assistant";
+
+export type ChatMessage = {
+  role: ChatRole;
+  content: string;
+};
+
+export type ChatRequest = {
+  request_id: string;
+  model_id: string;
+  messages: ChatMessage[];
+  temperature: number | null;
+  max_output_tokens: number | null;
+};
+
+export type ChatResponse = {
+  request_id: string;
+  model_id: string;
+  content: string;
+  usage: {
+    prompt_tokens: number | null;
+    completion_tokens: number | null;
+    total_tokens: number | null;
+  } | null;
+};
+
+export type StreamEvent =
+  | { type: "started"; request_id: string }
+  | { type: "delta"; request_id: string; text: string }
+  | { type: "usage"; request_id: string; usage: NonNullable<ChatResponse["usage"]> }
+  | { type: "completed"; request_id: string }
+  | {
+      type: "failed";
+      request_id: string;
+      error: {
+        category: string;
+        retryable: boolean;
+        user_message: string;
+        safe_diagnostic: string;
+      };
+    }
+  | { type: "cancelled"; request_id: string };
+
+export type ActiveModelRef = {
+  provider_config_id: string;
+  model_id: string;
+};
