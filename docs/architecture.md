@@ -88,7 +88,7 @@ The Gateway must reuse the V0.1 Model Runtime, Provider Adapters, and Credential
 - Redact credentials from logs, traces, errors, and support bundles.
 - Do not retain prompts or responses by default.
 
-## 6. Reliability and testing boundaries
+## 7. Reliability and testing boundaries
 
 The implementation should be divided into testable Rust domain and application modules. Minimum automated coverage should include:
 
