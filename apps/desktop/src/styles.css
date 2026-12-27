@@ -1,7 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
-
 :root {
-  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
   color: #eef2ff;
   background: #090e1b;
   font-synthesis: none;
@@ -23,7 +21,7 @@ button, a { font: inherit; }
 .topbar { max-width: 1240px; margin: 0 auto; }
 .brand { justify-content: flex-start; gap: 11px; color: #f4f7ff; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
 .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: #07131d; background: linear-gradient(135deg,#6ee7d3,#78a9ff); font-weight: 900; }
-.version-tag, .eyebrow, .card-index, .card-state { font-family: "DM Mono", monospace; letter-spacing: .12em; font-size: 10px; }
+.version-tag, .eyebrow, .card-index, .card-state { font-family: "Cascadia Code", Consolas, monospace; letter-spacing: .12em; font-size: 10px; }
 .version-tag { color: #8290aa; border: 1px solid #28334a; padding: 8px 11px; border-radius: 99px; }
 .hero { max-width: 1240px; margin: clamp(72px,12vh,130px) auto 54px; }
 .eyebrow { display: flex; align-items: center; gap: 10px; color: #78ddcc; }
@@ -34,7 +32,7 @@ h1 span { color: #83aaff; }
 .runtime-status { justify-content: flex-start; gap: 10px; margin-top: 32px; color: #9ba9c1; font-size: 12px; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #e2b46b; }
 .status-dot.online { background: #5be0bd; box-shadow: 0 0 12px #5be0bd; }
-.runtime-version { color: #697892; font-family: "DM Mono", monospace; }
+.runtime-version { color: #697892; font-family: "Cascadia Code", Consolas, monospace; }
 .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; max-width: 1240px; margin: 0 auto; }
 .feature-card { min-height: 190px; padding: 23px; border: 1px solid #253149; border-radius: 16px; background: rgba(17,27,47,.74); }
 .card-index { color: #69d9c4; }
