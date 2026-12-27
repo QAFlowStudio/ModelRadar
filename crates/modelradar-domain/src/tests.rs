@@ -4,9 +4,9 @@ use crate::validation::*;
 
 fn base_option() -> AccessOption {
     AccessOption {
-        access_option_id: "openai-gpt-mini-api",
-        model_id: "gpt-mini",
-        provider_id: "openai",
+        access_option_id: "openai-gpt-mini-api".to_owned(),
+        model_id: "gpt-mini".to_owned(),
+        provider_id: "openai".to_owned(),
         access_type: AccessType::Api,
         free_type: FreeType::Unknown,
         official_url: "https://platform.openai.com/docs/api-reference/chat".to_owned(),
@@ -62,7 +62,7 @@ fn base_catalog() -> Catalog {
             },
         ],
         models: vec![Model {
-            model_id: "gpt-mini",
+            model_id: "gpt-mini".to_owned(),
             name: "GPT Mini".to_owned(),
             provider_id: "openai".to_owned(),
             description: None,
@@ -75,7 +75,7 @@ fn base_catalog() -> Catalog {
         }],
         access_options: vec![base_option()],
         evidence: vec![EvidenceRecord {
-            evidence_id: "ev-official-docs",
+            evidence_id: "ev-official-docs".to_owned(),
             subject_type: SubjectType::AccessOption,
             subject_id: "openai-gpt-mini-api".to_owned(),
             source_url: "https://platform.openai.com/docs/api-reference/chat".to_owned(),

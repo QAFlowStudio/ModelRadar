@@ -183,8 +183,8 @@ mod tests {
 
     fn draft(base_url: &str, allow_local_http: bool) -> ProviderConfigDraft {
         ProviderConfigDraft {
-            provider_id: "openai",
-            display_name: "My OpenAI",
+            provider_id: "openai".to_owned(),
+            display_name: "My OpenAI".to_owned(),
             base_url: base_url.to_owned(),
             protocol: ApiProtocol::OpenaiChat,
             allow_local_http,

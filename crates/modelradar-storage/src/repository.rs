@@ -57,6 +57,7 @@ pub struct CatalogRepository {
 }
 
 impl CatalogRepository {
+    #[cfg(test)]
     pub(crate) fn connection(&self) -> &Connection {
         &self.conn
     }
