@@ -2,7 +2,7 @@
 
 **Discover. Monitor. Switch.**
 
-ModelRadar is an open-source platform for discovering, verifying, monitoring, comparing, and switching between free and free-tier LLM services.
+ModelRadar is a platform for discovering, verifying, monitoring, comparing, and switching between free and free-tier LLM services.
 
 Its goal is to make free LLM availability understandable and actionable: where a model comes from, what "free" means, who can access it, whether it is currently usable, and when its terms or limits change.
 
