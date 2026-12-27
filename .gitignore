@@ -21,3 +21,40 @@ apps/desktop/src-tauri/gen/
 Thumbs.db
 .vscode/
 .idea/
+=======
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+.local/
+
+# Frontend
+node_modules/
+dist/
+build/
+coverage/
+
+# Local data
+*.db
+*.sqlite
+*.sqlite3
+data/
+logs/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

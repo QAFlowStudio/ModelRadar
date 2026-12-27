@@ -2,7 +2,6 @@
 
 **Discover. Verify. Manage. Switch.**
 
-ModelRadar is a Windows desktop application for finding and managing AI model access options, with a focus on free tiers, limited free access, trials, web-only services, and local open-weight models.
 
 The goal is to make model access understandable and actionable: where an option comes from, what “free” means, who can use it, what limitations apply, and how to connect through a provider API.
 
