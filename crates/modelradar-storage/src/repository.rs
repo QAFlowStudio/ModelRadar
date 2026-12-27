@@ -139,10 +139,26 @@ fn row_access_option(row: &Row<'_>) -> Result<AccessOption, rusqlite::Error> {
     })
 }
 
+fn subject_type_as_str(value: SubjectType) -> &'static str {
+    match value {
+        SubjectType::Provider => "provider",
+        SubjectType::Model => "model",
+        SubjectType::AccessOption => "access_option",
+    }
+}
+
+fn subject_type_from_str(raw: &str) -> SubjectType {
+    match raw {
+        "model" => SubjectType::Model,
+        "access_option" => SubjectType::AccessOption,
+        _ => SubjectType::Provider,
+    }
+}
+
 fn row_evidence(row: &Row<'_>) -> Result<EvidenceRecord, rusqlite::Error> {
     Ok(EvidenceRecord {
         evidence_id: row.get(0)?,
-        subject_type: from_json(&row.get::<_, String>(1)?).unwrap_or(SubjectType::Provider),
+        subject_type: subject_type_from_str(&row.get::<_, String>(1)?),
         subject_id: row.get(2)?,
         source_url: row.get(3)?,
         source_type: from_json(&row.get::<_, String>(4)?).unwrap_or(SourceType::OtherPublicSource),
@@ -289,7 +305,7 @@ impl CatalogRepository {
                  VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
                 params![
                     record.evidence_id,
-                    to_json(&record.subject_type)?,
+                    subject_type_as_str(record.subject_type),
                     record.subject_id,
                     record.source_url,
                     to_json(&record.source_type)?,
