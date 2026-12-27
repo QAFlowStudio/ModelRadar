@@ -231,7 +231,8 @@ mod tests {
     fn corrupted_file_is_rejected() {
         let (manifest, mut files) = fixture_files();
         let bytes = files.get_mut("providers.json").unwrap();
-        bytes.push(b' ');
+        // Mutate in place so the byte size still matches and SHA-256 is exercised.
+        bytes[0] = b'X';
         let err = assemble_catalog(&manifest, &files).unwrap_err();
         assert_eq!(err.category, SyncErrorCategory::Integrity);
         assert_eq!(err.safe_diagnostic, "sha256_mismatch");
