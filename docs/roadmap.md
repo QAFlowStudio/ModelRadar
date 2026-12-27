@@ -321,7 +321,7 @@ V1.0 发布时，用户应能够：
 
 ## 8. 相关文档
 
-- [Windows 打包与发布验证清单](windows-release-checklist.md)
+- [开发实施计划](development-plan.md)\n- [Windows 打包与发布验证清单](windows-release-checklist.md)
 - [产品范围](product-scope.md)
 - [架构说明](architecture.md)
 - [技术设计](technical-design-v0.1.md)
