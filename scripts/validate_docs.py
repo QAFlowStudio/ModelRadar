@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import re
 from urllib.parse import unquote
 
@@ -59,10 +60,48 @@ def validate_local_links() -> None:
             elif separator and fragment and fragment not in headings:
                 fail(f"Broken Markdown anchor in {file_path.relative_to(ROOT)}: {target}")
 
+def flatten_translation_keys(value: dict, prefix: str = "") -> dict:
+    flattened = {}
+    for key, item in value.items():
+        full_key = f"{prefix}.{key}" if prefix else key
+        if isinstance(item, dict):
+            flattened.update(flatten_translation_keys(item, full_key))
+        else:
+            flattened[full_key] = item
+    return flattened
+
+def validate_localization() -> None:
+    locale_dir = ROOT / "apps" / "desktop" / "src" / "locales"
+    locale_files = {"en": locale_dir / "en.json", "zh-CN": locale_dir / "zh-CN.json"}
+    translations = {}
+    for language, path in locale_files.items():
+        if not path.is_file():
+            fail(f"Missing localization resource: {path.relative_to(ROOT)}")
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            fail(f"Invalid JSON in {path.relative_to(ROOT)}: {error}")
+        if not isinstance(data, dict):
+            fail(f"Localization resource must be a JSON object: {path.relative_to(ROOT)}")
+        translations[language] = flatten_translation_keys(data)
+
+    english_keys = set(translations["en"])
+    chinese_keys = set(translations["zh-CN"])
+    if english_keys != chinese_keys:
+        missing_zh = sorted(english_keys - chinese_keys)
+        missing_en = sorted(chinese_keys - english_keys)
+        fail(f"Localization keys differ; missing zh-CN: {missing_zh}; missing en: {missing_en}")
+
+    for language, entries in translations.items():
+        empty_keys = sorted(key for key, value in entries.items() if not isinstance(value, str) or not value.strip())
+        if empty_keys:
+            fail(f"Empty or non-string {language} translations: {empty_keys}")
+
 def main() -> None:
     validate_readme()
     validate_local_links()
-    print("Documentation validation passed.")
+    validate_localization()
+    print("Documentation and localization validation passed.")
 
 if __name__ == "__main__":
     main()
