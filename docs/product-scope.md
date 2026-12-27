@@ -2,9 +2,9 @@
 
 ## 1. Product definition
 
-ModelRadar is a Windows desktop application for discovering, evaluating, organizing, and using AI model access options. It makes access conditions understandable: where an option comes from, what “free” means, who can use it, what limits apply, and how to connect through a supported provider API.
+ModelRadar is a **standalone, single-user Windows desktop application** for discovering, evaluating, organizing, and using AI model access options. It runs its application logic and stores user data locally; it does not require a ModelRadar-operated remote business server, cloud database, account system, or model proxy. Internet access is used only when the user chooses to connect directly to a model provider API, retrieve static public catalog files, or open official source material. It makes access conditions understandable: where an option comes from, what “free” means, who can use it, what limits apply, and how to connect through a supported provider API.
 
-The product prioritizes trustworthy resource information and user-controlled model access. A local API Gateway for external Agent clients is a later capability, not a prerequisite for the first desktop release.
+The product prioritizes trustworthy resource information and user-controlled model access. Core application behavior and user data remain on the user's device. Public catalog distribution may use static HTTPS files, which are not a remote application backend. A local API Gateway for external Agent clients is a later, optional capability that runs on the user's own device; it is not a hosted service or a prerequisite for the first desktop release.
 
 ## 2. Target users
 
@@ -87,7 +87,16 @@ Client compatibility is claimed only after a client-specific automated compatibi
 
 Expanded source discovery, monitoring, notifications, cross-platform credential stores, recommendations, and routing policies are considered only after the V0.1 and V0.2 foundations are stable.
 
-## 6. Non-goals and safety boundaries
+## 6. Deployment model and non-goals
+
+- Single-user local installation; no ModelRadar account registration or remote identity service.
+- No ModelRadar-operated application backend, cloud database, user-data synchronization service, model proxy, or server-side task queue.
+- Local SQLite, user preferences, favorites, notes, and provider configuration remain on the device.
+- Static public catalog files may be distributed over HTTPS (for example, from a static site or release asset). The distribution endpoint does not receive user data and does not execute application business logic.
+- Provider requests go directly from the user's device to the configured provider endpoint.
+- When offline, the application can still start and browse the last valid local catalog; online model calls and catalog refresh are unavailable until connectivity returns.
+
+## 7. Non-goals and safety boundaries
 
 - Do not bypass provider rate limits, account checks, geographic restrictions, or terms of service.
 - Do not automate account creation or obtain credentials on behalf of users.
@@ -98,7 +107,7 @@ Expanded source discovery, monitoring, notifications, cross-platform credential 
 - Do not proxy or store user prompts by default when a direct provider connection is possible.
 - Do not expose provider secrets to the frontend, public catalog, logs, or diagnostics.
 
-## 7. Data quality and trust
+## 8. Data quality and trust
 
 Every volatile claim should have:
 
@@ -111,7 +120,7 @@ Every volatile claim should have:
 
 Official provider documentation and pricing pages take precedence. Community sources can identify candidates, but should not independently establish a definitive free-tier claim. Policy status, service status, user eligibility, and quota status must remain independent.
 
-## 8. V0.1 acceptance criteria
+## 9. V0.1 acceptance criteria
 
 The first usable release is acceptable when:
 
