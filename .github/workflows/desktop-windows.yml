@@ -22,7 +22,9 @@ concurrency:
 
 jobs:
   windows-build:
+    name: Windows x64 compile and test
     runs-on: windows-latest
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -58,3 +60,11 @@ jobs:
       - name: Build desktop executable (without installer bundling)
         working-directory: apps/desktop
         run: npm run tauri -- build --no-bundle
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: modelradar-windows-x64-executable
+          path: apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release/modelradar-desktop.exe
+          if-no-files-found: error
+          retention-days: 7
