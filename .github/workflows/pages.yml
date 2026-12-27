@@ -1,0 +1,77 @@
+name: Deploy GitHub Pages
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/pages.yml"
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate website HTML
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class PageValidator(HTMLParser):
+              pass
+
+          page = Path("website/index.html")
+          if not page.is_file():
+              raise SystemExit("website/index.html is missing")
+          source = page.read_text(encoding="utf-8")
+          parser = PageValidator()
+          parser.feed(source)
+          parser.close()
+          required = ["ModelRadar", "Discover", "Verify", "Monitor", "GitHub"]
+          missing = [item for item in required if item not in source]
+          if missing:
+              raise SystemExit(f"Missing expected website content: {', '.join(missing)}")
+          print("Website HTML validation passed.")
+          PY
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
