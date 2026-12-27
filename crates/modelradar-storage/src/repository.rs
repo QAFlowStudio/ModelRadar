@@ -56,6 +56,12 @@ pub struct CatalogRepository {
     conn: Connection,
 }
 
+impl CatalogRepository {
+    pub(crate) fn connection(&self) -> &Connection {
+        &self.conn
+    }
+}
+
 fn to_json<T: Serialize>(value: &T) -> Result<String, StorageError> {
     Ok(serde_json::to_string(value)?)
 }

@@ -21,12 +21,12 @@ fn seed_catalog() -> Catalog {
 fn migrations_are_repeatable_and_idempotent() {
     let mut repo = CatalogRepository::in_memory().unwrap();
     assert_eq!(
-        current_version(&repo.conn).unwrap(),
+        current_version(repo.connection()).unwrap(),
         MIGRATIONS.len() as u64
     );
     assert_eq!(repo.apply_pending_migrations().unwrap(), 0);
     assert_eq!(
-        current_version(&repo.conn).unwrap(),
+        current_version(repo.connection()).unwrap(),
         MIGRATIONS.len() as u64
     );
 }
@@ -48,7 +48,7 @@ fn replace_catalog_imports_and_updates_entire_catalog() {
     let mut updated = seed.clone();
     updated.manifest.catalog_version = 2;
     updated.providers.push(Provider {
-        provider_id: "alt-provider",
+        provider_id: "alt-provider".to_owned(),
         name: "Alternate Provider".to_owned(),
         official_url: "https://alt.example.com/".to_owned(),
         docs_url: None,
