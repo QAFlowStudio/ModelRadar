@@ -143,7 +143,7 @@ pub fn sync_catalog_blocking(
         completed_at: now_rfc3339(),
     };
 
-    let repo = repository.lock().map_err(|_| {
+    let mut repo = repository.lock().map_err(|_| {
         error(
             SyncErrorCategory::Storage,
             "Local database is busy; catalog was not updated.",

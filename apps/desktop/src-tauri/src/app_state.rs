@@ -1,6 +1,8 @@
 use std::sync::{Arc, Mutex};
 
-use modelradar_credentials::{CredentialStore, MemoryCredentialStore};
+use modelradar_credentials::CredentialStore;
+#[cfg(not(windows))]
+use modelradar_credentials::MemoryCredentialStore;
 use modelradar_runtime::{CancelRegistry, ModelRuntime, ProviderRegistry};
 use modelradar_storage::CatalogRepository;
 

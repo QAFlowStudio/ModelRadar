@@ -3,6 +3,8 @@ mod bootstrap;
 mod commands;
 mod sync;
 
+use tauri::Manager;
+
 use app_state::AppState;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]

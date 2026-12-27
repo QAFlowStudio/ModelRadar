@@ -2,7 +2,7 @@ use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use modelradar_credentials::{validate_api_key, CredentialRef, CredentialStore};
+use modelradar_credentials::{validate_api_key, CredentialRef};
 use modelradar_domain::{
     validate_provider_config_draft, ActiveModelRef, CatalogDetail, CatalogListItem, CatalogQuery,
     ProviderConfig, ProviderConfigDraft, ProviderConfigView,

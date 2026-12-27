@@ -12,7 +12,8 @@ use serde::Serialize;
 
 use crate::migrations::{apply_migrations, StorageError};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum LibraryTarget {
     Model,
     AccessOption,
@@ -35,7 +36,7 @@ impl LibraryTarget {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LibraryItem {
     pub target_type: LibraryTarget,
     pub target_id: String,
@@ -45,7 +46,7 @@ pub struct LibraryItem {
     pub updated_at: String,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CatalogSyncState {
     pub last_successful_sync: Option<String>,
     pub last_error: Option<String>,
