@@ -150,7 +150,7 @@ V1.0 发布时，用户应能够：
 - [x] 提供用户主动发起的连接测试（含费用提示确认）。
 - [x] 对日志、错误信息、诊断信息和崩溃信息进行密钥脱敏。
 - [x] 处理密钥缺失、权限失败、更新和删除。
-- [ ] 明确卸载、重装和用户主动清理时的凭据生命周期（待策略决策与文档确认）。
+- [x] 明确卸载、重装和用户主动清理时的凭据生命周期（见 [Foundation 审查与决策记录 §5](foundation-review.md#5-credential-lifecycle-policy-v1-04)；实机验证待 V1-06）。
 - [x] 建立凭据读写、脱敏和权限失败测试（待 Windows CI 实跑）。
 
 **验收标准**
@@ -312,7 +312,7 @@ V1.0 发布时，用户应能够：
 | --- | --- | --- | --- | --- |
 | Foundation | BLOCKED | `fix/v1-foundation-quality-gates`; [审查记录](foundation-review.md) | — | lockfile、`npm ci`、依赖审查、工作流加固和测试约定已完成；阻塞于管理员配置并验证 main 分支保护，以及 Windows CI/Rust 门禁实跑。|
 | V1-01 数据模型与 SQLite | IN PROGRESS | `crates/modelradar-domain`, `crates/modelradar-storage`, `catalog/` | — | 领域类型、Schema/种子/校验器和 SQLite migrations/Repository 已实现；Python 校验与 rustfmt 通过，Rust 测试待具备 MSVC 链接器的 Windows CI 实跑。|
-| V1-02 资源目录 UI | IN PROGRESS | `apps/desktop/src/App.tsx`, `src/catalog-utils.ts` | — | 目录、搜索/筛选、详情、证据、双语与状态提示已实现；`npm ci`、`npm run build`、11 项 Vitest 测试本地通过；IPC 联调待 Windows 运行验证。|
+| V1-02 资源目录 UI | IN PROGRESS | `apps/desktop/src/App.tsx`, `src/catalog-utils.ts` | — | 目录、搜索/筛选、详情、证据、双语与状态提示已实现；`npm ci`、`npm run build`、17 项 Vitest 测试本地通过；IPC 联调待 Windows 运行验证。|
 | V1-03 目录同步与个人资源库 | IN PROGRESS | `crates/modelradar-catalog-sync`, `apps/desktop/src-tauri/src/sync.rs` | — | Manifest/SHA-256/Schema 校验、事务切换与失败保留旧版本、收藏/备注/标签已实现；HTTP 同步与 Rust 测试待 Windows CI 实跑。|
 | V1-04 Provider 与凭据 | IN PROGRESS | `crates/modelradar-credentials`, `crates/modelradar-domain/src/provider_config.rs` | — | Windows Credential Manager FFI、脱敏、生命周期补偿与配置 UI 已实现；Rust 测试与真实 Windows 凭据存储待 CI/实机验证。|
 | V1-05 模型调用与手动切换 | IN PROGRESS | `crates/modelradar-runtime`, `apps/desktop/src/provider-utils.ts` | — | 统一契约、OpenAI Chat Completions Adapter、流式/取消/错误映射、Mock 契约测试与对话 UI 已实现；Rust 测试与真实联调待验证。|

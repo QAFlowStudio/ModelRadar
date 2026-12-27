@@ -364,7 +364,8 @@ CI 默认使用 Mock，不要求真实 API Key，不消耗用户额度。真实�
 | 同步更新中断 | 用户本地目录损坏 | 校验后事务切换、保留 last-known-good |
 | 安装包与运行时环境差异 | 用户无法启动 | 干净 Windows、WebView2、普通权限和路径矩阵 |
 | 范围膨胀 | V1.0 延期且质量下降 | V1.0 冻结范围，Gateway/路由/爬虫后置 |
-| 只看 CI 绿灯 | 误判功能可用 | CI、人工验收和真实服务联调分别记录 |\n| 软件授权与 Provider 凭据混淆 | 授权信息泄露或错误限制模型调用 | License Key 与 Provider API Key 分离建模、分离存储和分离验证；License 本地验签优先 |
+| 只看 CI 绿灯 | 误判功能可用 | CI、人工验收和真实服务联调分别记录 |
+| 软件授权与 Provider 凭据混淆 | 授权信息泄露或错误限制模型调用 | License Key 与 Provider API Key 分离建模、分离存储和分离验证；License 本地验签优先 |
 
 ## 8. 发布证据包
 

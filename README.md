@@ -34,7 +34,7 @@ A model may have multiple access routes with different terms. A free web interfa
 
 ## Technology
 
-The planned technology is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. SQLite access and credential handling are owned by the Rust backend. Windows Credential Manager is the planned storage location for provider secrets. These are implementation plans, not claims that the corresponding features are already available. Client compatibility will be claimed only after integration testing.
+The technology stack is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. SQLite access, credential handling, catalog validation and provider HTTP calls are owned by the Rust backend. Provider secrets are handled through Windows Credential Manager via Rust FFI (implemented in code; real Windows behavior still pending verification). Client compatibility will be claimed only after integration testing.
 
 ## Product principles
 
@@ -48,7 +48,7 @@ The planned technology is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. SQ
 
 ## Repository status
 
-The project is implementing V1.0 in stage order. The Windows desktop shell now includes a local SQLite-backed resource catalog with evidence, bilingual catalog UI, static public catalog verification/sync, and a personal favorites/notes library. Provider API configuration, credential management, model calls, installer packaging, and the Local Model Gateway are not yet available.
+The project is implementing V1.0 in stage order. The Windows desktop shell now includes code for a local SQLite-backed resource catalog with evidence, bilingual catalog UI, static public catalog verification/sync, a personal favorites/notes library, provider configuration with Windows Credential Manager storage, an OpenAI Chat Completions compatible runtime with streaming and cancellation, and an unsigned NSIS installer build. Rust compilation/tests, real Windows credential behavior, real provider integration and clean Windows installation remain unverified; no signed release or Local Model Gateway is available yet. See [docs/roadmap.md](docs/roadmap.md) for actual stage status.
 
 The public project website is published through GitHub Pages:
 
