@@ -101,7 +101,7 @@ The implementation should be divided into testable Rust domain and application m
 
 Windows CI compilation is necessary but is not a substitute for running the application on Windows and verifying IPC, credential storage, and real provider interactions.
 
-## 7. Architecture decisions deferred
+## 8. Architecture decisions deferred
 
 The following are intentionally deferred until evidence or product requirements justify them:
 
