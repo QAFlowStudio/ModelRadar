@@ -2,8 +2,37 @@
 
 **Discover. Verify. Manage. Switch.**
 
+ModelRadar helps users discover, verify, and manage AI model access options. It makes clear where an option comes from, what “free” means, who can use it, what limitations apply, and how it can be connected through a provider API.
 
-The goal is to make model access understandable and actionable: where an option comes from, what “free” means, who can use it, what limitations apply, and how to connect through a provider API.
+## Product goals
+
+- Make model access options discoverable and comparable using evidence rather than unverified claims.
+- Distinguish the model itself from each available access route (provider API, web interface, local runtime, or hosted third party).
+- Help users understand eligibility, region, quotas, account requirements, and verification freshness before configuring a provider.
+- Provide a safe local place to manage provider configuration and, in a later version, expose selected models to compatible local Agent clients.
+
+## What counts as free?
+
+ModelRadar uses explicit access categories so that different kinds of “free” access are never conflated.
+
+| Category | Meaning |
+| --- | --- |
+| `free_tier` | Ongoing free API allowance with documented limits. |
+| `free_limited` | Free API access with strict request, rate, daily, or monthly limits. |
+| `trial` | Temporary, promotional, or new-account trial credits; not an ongoing free tier. |
+| `local_open_model` | Open-weight model that can run locally; hardware, electricity, and hosting still have costs. |
+| `free_web_only` | Free website access without a confirmed free API route. |
+| `unknown` | Evidence is missing, stale, or conflicting; availability must not be assumed. |
+
+A model may have multiple access routes with different terms. A free web interface does not prove that a free API exists, and trial credits do not count as a permanent free tier.
+
+## Initial product scope
+
+- **V0.1 — Windows desktop manager:** establish a local resource catalog, evidence and access classification, local cache, personal favorites, provider configuration, and user-controlled model selection.
+- **V0.2 — Local Model Gateway:** expose selected, configured models to compatible local Agent clients through an authenticated loopback API.
+- **Later versions:** richer resource discovery, verification and monitoring, additional provider protocols, and carefully scoped routing features.
+
+The planned technology is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. Windows Credential Manager is the planned storage location for provider secrets. These are implementation plans, not claims that the corresponding features are already available. Client compatibility will be claimed only after integration testing.
 
 ## Product principles
 
@@ -13,39 +42,11 @@ The goal is to make model access understandable and actionable: where an option 
 - Keep the public resource catalog separate from personal provider configuration and credentials.
 - Never use a user's API key for discovery or probing without explicit consent.
 - Do not bypass provider access controls, regional restrictions, rate limits, or terms of service.
+- Keep credentials local and avoid exposing secrets in logs or diagnostics.
 
-## Free-access categories
+## Project status
 
-| Category | Meaning |
-| --- | --- |
-| free_tier | Ongoing free allowance with documented limits |
-| free_limited | Free access with strict request, rate, daily, or monthly limits |
-| trial | Temporary, promotional, or new-account trial credits |
-| local_open_model | Open-weight model that can run locally; compute is not free |
-| free_web_only | Free website access without a confirmed free API |
-| unknown | Evidence is missing, stale, or conflicting |
-
-An access option is separate from a model: the same model may have different API, web, local, or third-party hosted access routes.
-
-## Product direction
-
-- **V0.1 — Windows desktop manager:** resource catalog, evidence and classification, local cache, personal favorites, provider configuration, and user-controlled model selection inside the app.
-- **V0.2 — Local Model Gateway:** expose selected configured models to compatible local Agent clients through an authenticated loopback API.
-- **Later versions:** richer resource discovery, verification and monitoring, additional provider protocols, and carefully scoped routing features.
-
-Features are delivered incrementally. A roadmap item is not a claim that the feature is already implemented.
-
-## Technology
-
-- Tauri 2
-- React + TypeScript + Vite + i18next (English and Simplified Chinese)
-- Rust
-- SQLite for local catalog and user metadata
-- Windows Credential Manager for provider secrets (implementation is planned in V0.1)
-
-## Repository status
-
-The project is in its engineering foundation stage. The Windows desktop shell is being established; the model catalog, provider adapters, credential management, and Gateway are not yet available.
+The project is in its engineering foundation stage. The Windows desktop shell is being established. The model catalog, provider adapters, credential management, and Local Model Gateway are not yet available.
 
 The public project website is published through GitHub Pages:
 
@@ -59,11 +60,7 @@ The public project website is published through GitHub Pages:
 - [Security policy](SECURITY.md)
 - [GitHub Issues](https://github.com/QAFlowStudio/ModelRadar/issues)
 
-## Development
-
-See [docs/development.md](docs/development.md) for Windows prerequisites and commands to run the desktop shell.
-
-The desktop application is located in `apps/desktop`.
+The desktop application is located in `apps/desktop`. See [docs/development.md](docs/development.md) for Windows prerequisites and commands to run the desktop shell.
 
 ## License
 
