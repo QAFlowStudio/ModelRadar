@@ -21,7 +21,7 @@ Python/FastAPI, PostgreSQL, Docker, hosted multi-user services, and distributed 
 
 ### Desktop UI
 
-React is responsible for presentation, navigation, user input, and view state. It must not access SQLite directly, store provider secrets, or call provider APIs directly.
+React is responsible for presentation, navigation, user input, and view state. It must not access SQLite directly, store provider secrets, or call provider APIs directly. The UI uses i18next and react-i18next for localization; V0.1 supports Simplified Chinese (`zh-CN`) and English (`en`). The first launch follows the operating-system language when it is Chinese and otherwise defaults to English. A manual language choice is persisted locally. All UI copy belongs in locale resources, while provider names, model IDs, protocol fields, and API payloads remain unchanged.
 
 ### Tauri IPC and Rust application services
 
