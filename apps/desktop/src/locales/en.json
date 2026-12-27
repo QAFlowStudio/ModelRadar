@@ -1,0 +1,41 @@
+{
+  "app": {
+    "title": "ModelRadar Desktop",
+    "home": "ModelRadar home",
+    "version": "DESKTOP · V0.1 FOUNDATION"
+  },
+  "language": {
+    "switchLabel": "Switch interface language"
+  },
+  "hero": {
+    "eyebrow": "MODEL ACCESS, MADE CLEAR",
+    "titleLine1": "Find the right model.",
+    "titleLine2": "Know what’s really free.",
+    "description": "Discover AI model access options, understand their limits, and manage your own provider connections from one Windows desktop app."
+  },
+  "runtime": {
+    "checking": "Checking desktop runtime…",
+    "connected": "Desktop runtime connected",
+    "preview": "Preview mode — launch through the Tauri desktop shell for native IPC"
+  },
+  "features": {
+    "ariaLabel": "Product foundations",
+    "discover": {
+      "title": "Discover",
+      "description": "Browse API, web, trial, and local model access options in one catalog."
+    },
+    "verify": {
+      "title": "Verify",
+      "description": "See source evidence, eligibility notes, limits, and last-checked dates."
+    },
+    "switch": {
+      "title": "Switch",
+      "description": "Configure your own provider and choose a model when you need it."
+    },
+    "status": "FOUNDATION IN PROGRESS"
+  },
+  "footer": {
+    "tagline": "ModelRadar · Personal-first model access manager",
+    "status": "V0.1 is the desktop foundation. Catalog and provider features are not implemented yet."
+  }
+}
