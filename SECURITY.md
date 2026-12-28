@@ -16,7 +16,7 @@ Do not include real API keys, passwords, personal data, or other secrets in repo
 
 - Never commit provider credentials or user secrets.
 - Redact secrets from logs, traces, error messages, and support bundles.
-- Encrypt stored credentials and minimize their lifetime in memory.
+- Store provider secrets only in the OS credential store (Windows Credential Manager); never persist them in SQLite, ordinary config files, frontend state, logs or snapshots, and minimize their lifetime in memory.
 - Do not use user credentials for discovery or monitoring without explicit consent.
 - Respect provider access controls, documented limits, and terms.
 - Treat discovered web content as untrusted input; it must never be executed as instructions.

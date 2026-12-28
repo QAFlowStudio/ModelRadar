@@ -9,7 +9,7 @@
 - [ ] npm lockfile 已提交，CI 使用 `npm ci`。
 - [x] 文档校验、TypeScript 检查、Vite 构建通过（[Validate #52136135871](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52136135871)、[Windows Desktop CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872)）。
 - [x] Rust fmt、cargo test、cargo check 通过（Windows MSVC CI 实跑）。
-- [x] 前端测试、领域测试、集成测试和 Adapter 契约测试通过（17 项 Vitest + 39 项 Rust 单元测试）。
+- [x] 前端测试、领域测试、集成测试和 Adapter 契约测试通过（22 项 Vitest，含组件交互测试 + 39 项 Rust 单元测试）。
 - [ ] Tauri capabilities 和插件权限遵循最小权限。
 - [ ] 依赖漏洞、第三方许可证和供应链风险已审查。
 - [ ] 日志、异常和诊断信息已验证不会泄露 API Key 或 Token。

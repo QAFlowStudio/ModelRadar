@@ -56,16 +56,16 @@ V1.0 发布时，用户应能够：
 - [x] 明确当前 Windows CI 是可执行文件构建还是安装包构建，避免误导。
 - [x] 建立测试目录和测试命名约定，为后续领域、持久化、适配器测试预留结构。
 - [x] 审查 Dependabot PR，逐项验证兼容性，不批量合并大版本升级。
-- [ ] 确定主分支保护要求：PR、必要检查、代码审查和禁止直接推送（要求已记录，等待管理员配置与验证）。
+- [x] 确定主分支保护要求：PR、必要检查、代码审查和禁止直接推送（[审查记录 §3](foundation-review.md#3-branch-protection-requirements-f-07)；已由管理员配置并经 [PR #17](https://github.com/QAFlowStudio/ModelRadar/pull/17) 验证生效）。
 - [x] 明确许可证决策与发布前责任人；许可证未确定前不对外承诺授权范围（发布负责人待定）。
 
 ### 验收标准
 
 - [x] README 与文档校验器一致，文档校验通过。
 - [x] CI 使用 lockfile 和 `npm ci`，可重复安装。
-- [x] 前端构建、Rust 格式检查、Rust 测试和 Rust 检查均通过（[Windows Desktop CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872)；17 项 Vitest + 39 项 Rust 单元测试）。
+- [x] 前端构建、Rust 格式检查、Rust 测试和 Rust 检查均通过（[Windows Desktop CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872)；22 项 Vitest + 39 项 Rust 单元测试）。
 - [x] CI 状态准确区分“编译产物”和“可安装发布包”。
-- [ ] 主分支保护规则和必需检查已经配置并实际生效。
+- [x] 主分支保护规则和必需检查已经配置并实际生效（PR #17 验证 `mergeable_state: blocked`，两个必需检查均在 PR 上触发）。
 
 ## 4. V1.0 — Windows 桌面模型管理器
 
@@ -105,7 +105,7 @@ V1.0 发布时，用户应能够：
 - [x] 展示证据来源、核验时间、地区和信息可信状态。
 - [x] 明确展示未知、过期、冲突和待核验状态。
 - [x] 完成中英文界面及空状态、错误状态、加载状态。
-- [x] 为关键页面建立组件和交互测试（筛选/分类/证据状态单元测试；完整组件 E2E 待补）。
+- [x] 为关键页面建立组件和交互测试（`App.test.tsx` 覆盖目录渲染、搜索、详情选择、Provider URL 校验与流式对话；完整端到端 E2E 仍待补）。
 
 **验收标准**
 
@@ -310,9 +310,9 @@ V1.0 发布时，用户应能够：
 
 | 阶段 | 状态 | PR / 证据 | 验收日期 | 备注 |
 | --- | --- | --- | --- | --- |
-| Foundation | BLOCKED | `fix/v1-foundation-quality-gates`; [审查记录](foundation-review.md); [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872), [Validate #52136135871](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52136135871) | — | lockfile、`npm ci`、依赖审查、工作流加固、测试约定及 Windows CI 门禁均已实跑通过；仅阻塞于管理员配置并验证 main 分支保护。|
+| Foundation | DONE | `fix/v1-foundation-quality-gates`; [审查记录](foundation-review.md); [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872), [Validate #52136394833](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52136394833), [PR #17](https://github.com/QAFlowStudio/ModelRadar/pull/17) | 2026-12-28 | lockfile、`npm ci`、依赖审查、工作流加固、测试约定、Windows CI 门禁、main 分支保护配置及 PR 验证均已通过。|
 | V1-01 数据模型与 SQLite | IN PROGRESS | `crates/modelradar-domain`, `crates/modelradar-storage`, `catalog/`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | 领域类型、Schema/种子/校验器、SQLite migrations/Repository 及 Rust 测试通过；Windows 实机数据库恢复待验证。|
-| V1-02 资源目录 UI | IN PROGRESS | `apps/desktop/src/App.tsx`, `src/catalog-utils.ts`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | 目录、搜索/筛选、详情、证据、双语与状态提示已实现；17 项 Vitest 与前端构建通过；IPC 联调待 Windows 运行验证。|
+| V1-02 资源目录 UI | IN PROGRESS | `apps/desktop/src/App.tsx`, `src/App.test.tsx`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | 目录、搜索/筛选、详情、证据、双语与状态提示已实现；22 项 Vitest（含组件交互测试）与前端构建通过；IPC 联调待 Windows 运行验证。|
 | V1-03 目录同步与个人资源库 | IN PROGRESS | `crates/modelradar-catalog-sync`, `apps/desktop/src-tauri/src/sync.rs`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | Manifest/SHA-256/Schema 校验、事务切换、收藏/备注/标签及 Rust 单元测试通过；HTTP 同步与离线行为待 Windows 实机验证。|
 | V1-04 Provider 与凭据 | IN PROGRESS | `crates/modelradar-credentials`, `crates/modelradar-domain/src/provider_config.rs`; [生命周期策略](foundation-review.md#5-credential-lifecycle-policy-v1-04) | — | Windows Credential Manager FFI、URL/SSRF 校验、脱敏、生命周期补偿、配置 UI 与 Rust 测试已实现；真实 Windows 凭据存储与实机日志扫描待验证。|
 | V1-05 模型调用与手动切换 | IN PROGRESS | `crates/modelradar-runtime`, `apps/desktop/src/provider-utils.ts`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | 统一契约、OpenAI Chat Completions Adapter、流式/取消/错误映射、Mock 契约测试与对话 UI 已通过 CI；真实 Provider 联调待授权账号。|
@@ -324,6 +324,9 @@ V1.0 发布时，用户应能够：
 - [开发实施计划](development-plan.md)
 - [Foundation 审查与决策记录](foundation-review.md)
 - [Windows 打包与发布验证清单](windows-release-checklist.md)
+- [安装、升级与卸载说明](installation.md)
+- [用户指南](user-guide.md)
+- [已知问题与限制](known-issues.md)
 - [产品范围](product-scope.md)
 - [架构说明](architecture.md)
 - [技术设计](technical-design-v0.1.md)
