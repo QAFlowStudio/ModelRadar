@@ -20,7 +20,7 @@
 - [x] 首发格式为 NSIS `.exe`；MSI 仅在独立验证通过后声明支持（MSI 尚未评估）。
 - [ ] 应用名称、版本、图标、Publisher、安装目录和快捷方式正确（待实机安装验证）。
 - [ ] WebView2 依赖策略明确，缺失或安装失败时有清晰提示。
-- [x] 安装包生成 SHA-256 校验文件（最近一次 [PR CI #52319332732](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52319332732)：`fadf2c87c946aad546cb673c2baadfaeca70d8abb86d09ddd63d7f59e5fd5328`）。
+- [x] 安装包生成 SHA-256 校验文件（每次构建随 Artifact 更新，例如 [PR CI #52319332732](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52319332732)；验收时以当次 `installer.sha256` 为准）。
 - [x] CI 保存安装包、校验文件、构建日志和元数据（Artifact `modelradar-windows-x64-nsis-installer-unsigned`）。
 - [ ] 正式发布按策略完成 Authenticode 签名和时间戳验证。
 - [ ] 签名失败或校验值不一致时阻断 Stable 发布。

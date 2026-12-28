@@ -22,7 +22,7 @@ Get-FileHash -Algorithm SHA256 .\ModelRadar_0.1.0_x64-setup.exe
 Get-Content .\installer.sha256
 ```
 
-对比两段十六进制值一致后再安装。最近一次 [PR CI 构建 #52319332732](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52319332732) 记录的哈希为 `fadf2c87c946aad546cb673c2baadfaeca70d8abb86d09ddd63d7f59e5fd5328`，但**每次构建应重新核对** Artifact 内的 `installer.sha256`。
+对比两段十六进制值一致后再安装。哈希随每次构建变化，例如 [PR CI 构建 #52319332732](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52319332732) 曾记录 `fadf2c87c946aad546cb673c2baadfaeca70d8abb86d09ddd63d7f59e5fd5328`；**必须以所下载 Artifact 内的 `installer.sha256` 为准**，不得沿用历史哈希。
 
 ## 3. 安装
 
