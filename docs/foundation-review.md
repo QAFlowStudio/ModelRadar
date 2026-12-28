@@ -28,7 +28,7 @@ All third-party actions are pinned to full commit SHAs resolved from their upstr
 - [Validate #52136135871](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52136135871) — success: documentation/localization and catalog validators.
 - [Windows Desktop CI #52319332732](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52319332732) on [PR #17](https://github.com/QAFlowStudio/ModelRadar/pull/17) head `eda0ec5` — success: 22 Vitest tests (including 5 component interaction tests), 39 Rust workspace tests, `cargo check`, NSIS installer with SHA-256 `fadf2c87c946aad546cb673c2baadfaeca70d8abb86d09ddd63d7f59e5fd5328`.
 - [Validate #52319332286](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52319332286) on the same PR head — success; both required status checks passed on the protected `main` target.
-- [Windows Desktop CI #52323479035](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52323479035) and [Validate #52323479066](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52323479066) on branch head `458d4c6` — success: 22 Vitest tests, 39 Rust tests, unsigned NSIS installer and SHA-256 artifact. Website bilingual/format validation was added in the subsequent documentation update and is enforced by `validate.yml`.
+- [Windows Desktop CI #52332586832](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52332586832) and [Validate #52332586933](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52332586933) on branch head `a1d7ad0` — success: 22 Vitest tests, 39 Rust tests, website bilingual/format validation, unsigned NSIS installer (`modelradar-windows-x64-nsis-installer-unsigned`) and SHA-256 artifact.
 
 ## 2. Dependency review (F-06)
 
