@@ -28,6 +28,6 @@
 
 ## 4. 工程状态
 
-- 文档/目录校验、前端构建与测试（22 项 Vitest）、Rust fmt/test/check（39 项）、NSIS 构建与 SHA-256 生成已在 [Windows Desktop CI #52319332732](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52319332732) 通过 PR 必需检查实跑通过。
+- 文档/目录校验、前端构建与测试（22 项 Vitest）、Rust fmt/test/check（39 项）、NSIS 构建与 SHA-256 生成已在 [Windows Desktop CI #52323479035](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52323479035) 与 [Validate #52323479066](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52323479066) 通过 PR 必需检查实跑通过。
 - `main` 分支保护与实际生效验证记录在 [Foundation 审查与决策记录](foundation-review.md)；PR 合并仍需至少一个批准且必需状态检查通过。
 - 每次阶段验收后更新 [路线图](roadmap.md)，未通过的验收标准保持未勾选。

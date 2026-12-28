@@ -97,11 +97,42 @@ def validate_localization() -> None:
         if empty_keys:
             fail(f"Empty or non-string {language} translations: {empty_keys}")
 
+TAG_RE = re.compile(r"<([a-zA-Z][\w-]*)\b([^>]*)>", re.DOTALL)
+ATTR_RE = re.compile(r"([\w-]+)=\"([^\"]*)\"")
+GITHUB_BLOB_RE = re.compile(r"https://github\.com/QAFlowStudio/ModelRadar/blob/(?:main|fix/v1-foundation-quality-gates)/([^\s\"'#?]+)")
+
+def validate_website() -> None:
+    path = ROOT / "website" / "index.html"
+    if not path.is_file():
+        fail("website/index.html is missing")
+    content = path.read_text(encoding="utf-8")
+    body = re.sub(r"<(style|script)\b[^>]*>.*?</\1>", "", content, flags=re.DOTALL | re.IGNORECASE)
+    if "\\n" in body:
+        fail("website/index.html contains a literal '\\n' escape in page markup")
+
+    ids = {value for name, value in ATTR_RE.findall(body) if name == "id"}
+    for tag, attrs in TAG_RE.findall(body):
+        values = dict(ATTR_RE.findall(attrs))
+        for suffix in ("", "-html"):
+            en_key, zh_key = f"data-en{suffix}", f"data-zh{suffix}"
+            if (en_key in values) != (zh_key in values):
+                fail(f"Unpaired localization attribute on <{tag}> in website/index.html: {en_key}/{zh_key}")
+            for key in (en_key, zh_key):
+                if key in values and not values[key].strip():
+                    fail(f"Empty {key} on <{tag}> in website/index.html")
+        href = values.get("href", "")
+        if href.startswith("#") and href != "#" and href[1:] not in ids:
+            fail(f"Broken internal anchor in website/index.html: {href}")
+        match = GITHUB_BLOB_RE.match(href)
+        if match and not (ROOT / match.group(1)).is_file():
+            fail(f"Broken repository document link in website/index.html: {href}")
+
 def main() -> None:
     validate_readme()
     validate_local_links()
     validate_localization()
-    print("Documentation and localization validation passed.")
+    validate_website()
+    print("Documentation, localization and website validation passed.")
 
 if __name__ == "__main__":
     main()
