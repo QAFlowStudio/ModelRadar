@@ -26,6 +26,8 @@ All third-party actions are pinned to full commit SHAs resolved from their upstr
 **Observed CI evidence (commit `ad190a0`, branch `fix/v1-foundation-quality-gates`):**
 - [Windows Desktop CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) — success: 17 Vitest tests, 39 Rust workspace tests, `cargo check`, NSIS installer `ModelRadar_0.1.0_x64-setup.exe` (3.65 MiB), SHA-256 `2c8cc047754d369c22297128efe893f456c458f2fb1223c54f54b3b2a4e87a4d`, artifact `modelradar-windows-x64-nsis-installer-unsigned`.
 - [Validate #52136135871](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52136135871) — success: documentation/localization and catalog validators.
+- [Windows Desktop CI #52319332732](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52319332732) on [PR #17](https://github.com/QAFlowStudio/ModelRadar/pull/17) head `eda0ec5` — success: 22 Vitest tests (including 5 component interaction tests), 39 Rust workspace tests, `cargo check`, NSIS installer with SHA-256 `fadf2c87c946aad546cb673c2baadfaeca70d8abb86d09ddd63d7f59e5fd5328`.
+- [Validate #52319332286](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52319332286) on the same PR head — success; both required status checks passed on the protected `main` target.
 
 ## 2. Dependency review (F-06)
 

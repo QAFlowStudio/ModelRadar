@@ -221,7 +221,7 @@ V1.0 发布时，用户应能够：
 - [ ] 修复所有 P0/P1 缺陷并完成回归。
 - [ ] 冻结 V1.0 功能范围；新增功能进入后续版本。
 - [ ] 确定并发布正式许可证和第三方依赖声明。
-- [ ] 更新 README、安装说明、用户指南、已知问题和安全说明。
+- [x] 建立并更新 README 文档入口、[安装说明](installation.md)、[用户指南](user-guide.md)、[已知问题](known-issues.md) 和安全说明（发布前仍需按验收结果复核）。
 - [ ] 生成 Release Notes、安装包、SHA-256 和签名信息。
 - [ ] 创建 GitHub Release，并更新 GitHub Pages 下载入口。
 - [ ] 保留构建记录、测试报告和发布审计信息。
@@ -310,7 +310,7 @@ V1.0 发布时，用户应能够：
 
 | 阶段 | 状态 | PR / 证据 | 验收日期 | 备注 |
 | --- | --- | --- | --- | --- |
-| Foundation | DONE | `fix/v1-foundation-quality-gates`; [审查记录](foundation-review.md); [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872), [Validate #52136394833](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52136394833), [PR #17](https://github.com/QAFlowStudio/ModelRadar/pull/17) | 2026-12-28 | lockfile、`npm ci`、依赖审查、工作流加固、测试约定、Windows CI 门禁、main 分支保护配置及 PR 验证均已通过。|
+| Foundation | DONE | `fix/v1-foundation-quality-gates`; [审查记录](foundation-review.md); [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872), [PR CI #52319332732](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52319332732), [Validate #52319332286](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52319332286), [PR #17](https://github.com/QAFlowStudio/ModelRadar/pull/17) | 2026-12-28 | lockfile、`npm ci`、依赖审查、工作流加固、测试约定、Windows CI 门禁、main 分支保护配置及 PR 必需检查验证均已通过。|
 | V1-01 数据模型与 SQLite | IN PROGRESS | `crates/modelradar-domain`, `crates/modelradar-storage`, `catalog/`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | 领域类型、Schema/种子/校验器、SQLite migrations/Repository 及 Rust 测试通过；Windows 实机数据库恢复待验证。|
 | V1-02 资源目录 UI | IN PROGRESS | `apps/desktop/src/App.tsx`, `src/App.test.tsx`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | 目录、搜索/筛选、详情、证据、双语与状态提示已实现；22 项 Vitest（含组件交互测试）与前端构建通过；IPC 联调待 Windows 运行验证。|
 | V1-03 目录同步与个人资源库 | IN PROGRESS | `crates/modelradar-catalog-sync`, `apps/desktop/src-tauri/src/sync.rs`; [CI #52135001872](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52135001872) | — | Manifest/SHA-256/Schema 校验、事务切换、收藏/备注/标签及 Rust 单元测试通过；HTTP 同步与离线行为待 Windows 实机验证。|
