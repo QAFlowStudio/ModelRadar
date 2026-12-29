@@ -200,6 +200,15 @@ pub fn provider_config_save(
     enabled: bool,
     state: State<'_, AppState>,
 ) -> Result<ProviderConfigView, String> {
+    save_provider_config(&state, draft, api_key, enabled)
+}
+
+fn save_provider_config(
+    state: &AppState,
+    draft: ProviderConfigDraft,
+    api_key: String,
+    enabled: bool,
+) -> Result<ProviderConfigView, String> {
     let canonical_url = validate_provider_config_draft(&draft).map_err(|errors| {
         errors
             .into_iter()
@@ -247,6 +256,10 @@ pub fn provider_config_save(
 
 #[tauri::command]
 pub fn provider_config_delete(config_id: String, state: State<'_, AppState>) -> Result<(), String> {
+    delete_provider_config(&state, config_id)
+}
+
+fn delete_provider_config(state: &AppState, config_id: String) -> Result<(), String> {
     let reference =
         CredentialRef::for_provider_config(&config_id).map_err(|err| err.user_message)?;
     let removed = {
@@ -290,7 +303,7 @@ pub async fn provider_test_connection(
     })
     .await
     .map_err(|_| "Connection test task failed to complete".to_owned())?
-    .map_err(|err| format!("{} ({})", err.user_message, err.safe_diagnostic))
+    .map_err(provider_error_message)
 }
 
 #[tauri::command]
@@ -311,6 +324,10 @@ pub fn model_set_active(active: ActiveModelRef, state: State<'_, AppState>) -> R
         .map_err(|_| "Local database is busy".to_owned())?;
     repo.set_active_model(&active)
         .map_err(|err| format!("active_model_set_failed: {err}"))
+}
+
+fn provider_error_message(err: modelradar_runtime::ProviderError) -> String {
+    format!("{} ({})", err.user_message, err.safe_diagnostic)
 }
 
 fn load_chat_config(config_id: &str, state: &AppState) -> Result<ProviderConfig, String> {
@@ -337,7 +354,7 @@ pub async fn model_chat(
     })
     .await
     .map_err(|_| "Model call task failed to complete".to_owned())?
-    .map_err(|err| format!("{} ({})", err.user_message, err.safe_diagnostic))
+    .map_err(provider_error_message)
 }
 
 #[tauri::command]
@@ -367,7 +384,7 @@ pub async fn model_chat_stream(
     .await
     .map_err(|_| "Model streaming task failed to complete".to_owned())?;
     state.cancels.unregister(&request_id);
-    result.map_err(|err| format!("{} ({})", err.user_message, err.safe_diagnostic))
+    result.map_err(provider_error_message)
 }
 
 #[tauri::command]
@@ -384,7 +401,231 @@ pub fn resolve_catalog_base_url() -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::get_app_info;
+    use std::collections::HashMap;
+    use std::sync::{Arc, Mutex};
+
+    use modelradar_catalog_sync::{SyncError, SyncErrorCategory};
+    use modelradar_credentials::{
+        validate_api_key, CredentialError, CredentialErrorCategory, CredentialRef, CredentialStore,
+    };
+    use modelradar_domain::{ApiProtocol, ProviderConfigDraft};
+    use modelradar_runtime::{ProviderError, ProviderErrorCategory};
+    use modelradar_storage::{CatalogRepository, CatalogSyncState};
+
+    use super::{
+        delete_provider_config, get_app_info, load_chat_config, provider_error_message,
+        save_provider_config,
+    };
+    use crate::app_state::{default_runtime, AppState};
+    use crate::sync::record_sync_failure;
+
+    const TEST_SECRET: &str = "sk-test-command-layer-1234567890";
+
+    #[derive(Default)]
+    struct RecordingCredentialStore {
+        entries: Mutex<HashMap<String, String>>,
+    }
+
+    impl RecordingCredentialStore {
+        fn snapshot(&self) -> Vec<(String, String)> {
+            self.entries
+                .lock()
+                .expect("credential store lock")
+                .iter()
+                .map(|(key, value)| (key.clone(), value.clone()))
+                .collect()
+        }
+    }
+
+    impl CredentialStore for RecordingCredentialStore {
+        fn set(&self, reference: &CredentialRef, secret: &str) -> Result<(), CredentialError> {
+            let validated = validate_api_key(secret).map_err(|err| CredentialError {
+                category: err.category,
+                user_message: err.user_message,
+                safe_diagnostic: err.safe_diagnostic,
+            })?;
+            self.entries
+                .lock()
+                .expect("credential store lock")
+                .insert(reference.as_str().to_owned(), validated);
+            Ok(())
+        }
+
+        fn get(&self, reference: &CredentialRef) -> Result<String, CredentialError> {
+            self.entries
+                .lock()
+                .expect("credential store lock")
+                .get(reference.as_str())
+                .cloned()
+                .ok_or_else(|| CredentialError {
+                    category: CredentialErrorCategory::NotFound,
+                    user_message: "Credential was not found.".to_owned(),
+                    safe_diagnostic: "credential_not_found".to_owned(),
+                })
+        }
+
+        fn delete(&self, reference: &CredentialRef) -> Result<(), CredentialError> {
+            self.entries
+                .lock()
+                .expect("credential store lock")
+                .remove(reference.as_str())
+                .map(|_| ())
+                .ok_or_else(|| CredentialError {
+                    category: CredentialErrorCategory::NotFound,
+                    user_message: "Credential was not found.".to_owned(),
+                    safe_diagnostic: "credential_not_found".to_owned(),
+                })
+        }
+
+        fn exists(&self, reference: &CredentialRef) -> Result<bool, CredentialError> {
+            Ok(self
+                .entries
+                .lock()
+                .expect("credential store lock")
+                .contains_key(reference.as_str()))
+        }
+    }
+
+    fn test_state() -> (AppState, Arc<RecordingCredentialStore>) {
+        let credentials = Arc::new(RecordingCredentialStore::default());
+        let state = AppState::new(
+            CatalogRepository::in_memory().expect("in-memory repository"),
+            "https://qaflowstudio.github.io/ModelRadar/catalog/".to_owned(),
+            credentials.clone(),
+            default_runtime(),
+        );
+        (state, credentials)
+    }
+
+    fn test_draft() -> ProviderConfigDraft {
+        ProviderConfigDraft {
+            provider_id: "openai".to_owned(),
+            display_name: "Test OpenAI".to_owned(),
+            base_url: "https://api.openai.com/v1".to_owned(),
+            protocol: ApiProtocol::OpenaiChat,
+            allow_local_http: false,
+        }
+    }
+
+    #[test]
+    fn save_and_delete_provider_config_keeps_secret_out_of_sqlite() {
+        let (state, store) = test_state();
+        let view = save_provider_config(&state, test_draft(), TEST_SECRET.to_owned(), true)
+            .expect("provider config saved");
+        assert!(view.has_credential);
+        assert_eq!(view.base_url, "https://api.openai.com/v1/");
+
+        let configs = state
+            .repository
+            .lock()
+            .expect("repository lock")
+            .list_provider_configs()
+            .expect("list configs");
+        assert_eq!(configs.len(), 1);
+        assert_eq!(
+            configs[0].credential_ref,
+            format!("modelradar/provider/{}", view.config_id)
+        );
+        assert!(!serde_json::to_string(&configs[0])
+            .expect("serialize config")
+            .contains(TEST_SECRET));
+
+        assert_eq!(store.snapshot().len(), 1);
+        assert_eq!(store.snapshot()[0].1, TEST_SECRET);
+
+        delete_provider_config(&state, view.config_id.clone()).expect("provider config deleted");
+        assert!(store.snapshot().is_empty());
+        assert!(delete_provider_config(&state, view.config_id).is_err());
+    }
+
+    #[test]
+    fn save_rejects_unsafe_url_and_short_key_without_writing_credential() {
+        let (state, store) = test_state();
+        let mut unsafe_draft = test_draft();
+        unsafe_draft.base_url = "http://169.254.169.254/latest/meta-data".to_owned();
+        assert!(save_provider_config(&state, unsafe_draft, TEST_SECRET.to_owned(), true).is_err());
+
+        assert!(save_provider_config(&state, test_draft(), "short".to_owned(), true).is_err());
+
+        assert!(store.snapshot().is_empty());
+        assert!(state
+            .repository
+            .lock()
+            .expect("repository lock")
+            .list_provider_configs()
+            .expect("list configs")
+            .is_empty());
+    }
+
+    #[test]
+    fn save_compensates_credential_when_metadata_write_fails() {
+        let (state, store) = test_state();
+        let guard = state.repository.lock().expect("repository lock");
+        let err = save_provider_config(&state, test_draft(), TEST_SECRET.to_owned(), true)
+            .expect_err("metadata write should fail while repository is locked");
+        assert!(err.contains("Unable to save provider configuration"));
+        drop(guard);
+
+        assert!(store.snapshot().is_empty());
+        assert!(state
+            .repository
+            .lock()
+            .expect("repository lock")
+            .list_provider_configs()
+            .expect("list configs")
+            .is_empty());
+    }
+
+    #[test]
+    fn sync_failure_preserves_last_known_good_catalog_and_success_timestamp() {
+        let (state, store) = test_state();
+        {
+            let repo = state.repository.lock().expect("repository lock");
+            repo.replace_catalog(&crate::bootstrap::bundled_catalog().expect("bundled catalog"))
+                .expect("seed catalog");
+            repo.update_sync_state(&CatalogSyncState {
+                last_successful_sync: Some("2026-12-28T00:00:00Z".to_owned()),
+                last_error: None,
+                last_attempt_at: Some("2026-12-28T00:00:00Z".to_owned()),
+            })
+            .expect("record success");
+        }
+        record_sync_failure(
+            &state.repository,
+            &SyncError {
+                category: SyncErrorCategory::Network,
+                user_message: "Unable to reach the public catalog source.".to_owned(),
+                safe_diagnostic: "network_request_failed:false".to_owned(),
+            },
+        );
+        let repo = state.repository.lock().expect("repository lock");
+        assert_eq!(repo.catalog_version().expect("catalog version"), Some(1));
+        let sync_state = repo.sync_state().expect("sync state");
+        assert_eq!(
+            sync_state.last_successful_sync.as_deref(),
+            Some("2026-12-28T00:00:00Z")
+        );
+        assert!(sync_state
+            .last_error
+            .unwrap()
+            .contains("network_request_failed:false"));
+    }
+
+    #[test]
+    fn error_messages_never_include_secret() {
+        let (state, store) = test_state();
+        assert!(load_chat_config("cfg-missing", &state)
+            .unwrap_err()
+            .contains("not found"));
+        let message = provider_error_message(ProviderError::new(
+            ProviderErrorCategory::Authentication,
+            false,
+            "Provider rejected the API key or authentication header.",
+            "http_401_authentication_failed",
+        ));
+        assert!(!message.contains(TEST_SECRET));
+        assert!(message.contains("http_401_authentication_failed"));
+    }
 
     #[test]
     fn app_info_exposes_package_name_version_and_runtime_platform() {
