@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qaflowstudio.github.io/ModelRadar/catalog/schema/access-options.schema.json",
+  "title": "ModelRadar public access option catalog",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "access_option_id", "model_id", "provider_id", "access_type", "free_type",
+      "official_url", "api_protocol", "base_url", "quota", "regions",
+      "account_requirement", "verification_status", "service_status",
+      "eligibility_status", "quota_status", "last_verified_at", "evidence_ids",
+      "confidence", "updated_at"
+    ],
+    "properties": {
+      "access_option_id": { "$ref": "definitions.json#/$defs/stableId" },
+      "model_id": { "$ref": "definitions.json#/$defs/stableId" },
+      "provider_id": { "$ref": "definitions.json#/$defs/stableId" },
+      "access_type": { "$ref": "definitions.json#/$defs/accessType" },
+      "free_type": { "$ref": "definitions.json#/$defs/freeType" },
+      "official_url": { "$ref": "definitions.json#/$defs/httpsUrl" },
+      "api_protocol": { "$ref": "definitions.json#/$defs/apiProtocol" },
+      "base_url": { "$ref": "definitions.json#/$defs/nullableHttpsUrl" },
+      "quota": { "$ref": "definitions.json#/$defs/quota" },
+      "regions": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": { "type": "string", "minLength": 2, "maxLength": 8 }
+      },
+      "account_requirement": { "type": ["string", "null"] },
+      "verification_status": { "$ref": "definitions.json#/$defs/verificationStatus" },
+      "service_status": { "$ref": "definitions.json#/$defs/serviceStatus" },
+      "eligibility_status": { "$ref": "definitions.json#/$defs/eligibilityStatus" },
+      "quota_status": { "$ref": "definitions.json#/$defs/quotaStatus" },
+      "last_verified_at": { "$ref": "definitions.json#/$defs/timestamp" },
+      "evidence_ids": { "type": "array", "items": { "$ref": "definitions.json#/$defs/stableId" } },
+      "confidence": { "$ref": "definitions.json#/$defs/confidence" },
+      "updated_at": { "$ref": "definitions.json#/$defs/timestamp" }
+    }
+  }
+}

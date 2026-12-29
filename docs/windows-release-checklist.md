@@ -7,21 +7,21 @@
 - [ ] 发布 Tag/Commit 已冻结，版本号与构建元数据一致。
 - [ ] Node.js、Rust、Tauri CLI、MSVC target 版本明确。
 - [ ] npm lockfile 已提交，CI 使用 `npm ci`。
-- [ ] 文档校验、TypeScript 检查、Vite 构建通过。
-- [ ] Rust fmt、cargo test、cargo check 通过。
-- [ ] 前端测试、领域测试、集成测试和 Adapter 契约测试通过。
+- [x] 文档校验、TypeScript 检查、Vite 构建通过（[Validate #52332586933](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52332586933)、[Windows Desktop CI #52332586832](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52332586832)）。
+- [x] Rust fmt、cargo test、cargo check 通过（Windows MSVC CI 实跑）。
+- [x] 前端测试、领域测试、集成测试和 Adapter 契约测试通过（22 项 Vitest，含组件交互测试 + 39 项 Rust 单元测试）。
 - [ ] Tauri capabilities 和插件权限遵循最小权限。
 - [ ] 依赖漏洞、第三方许可证和供应链风险已审查。
 - [ ] 日志、异常和诊断信息已验证不会泄露 API Key 或 Token。
 
 ## 2. 安装包构建
 
-- [ ] Tauri bundler 已启用；构建产物不是仅有未打包可执行文件。
-- [ ] 首发格式为 NSIS `.exe`；MSI 仅在独立验证通过后声明支持。
-- [ ] 应用名称、版本、图标、Publisher、安装目录和快捷方式正确。
+- [x] Tauri bundler 已启用；构建产物不是仅有未打包可执行文件。
+- [x] 首发格式为 NSIS `.exe`；MSI 仅在独立验证通过后声明支持（MSI 尚未评估）。
+- [ ] 应用名称、版本、图标、Publisher、安装目录和快捷方式正确（待实机安装验证）。
 - [ ] WebView2 依赖策略明确，缺失或安装失败时有清晰提示。
-- [ ] 安装包生成 SHA-256 校验文件。
-- [ ] CI 保存安装包、校验文件、构建日志和元数据。
+- [x] 安装包生成 SHA-256 校验文件（每次构建随 Artifact 更新，例如 [PR CI #52332586832](https://github.com/QAFlowStudio/ModelRadar/actions/runs/52332586832)；验收时以当次 `installer.sha256` 为准）。
+- [x] CI 保存安装包、校验文件、构建日志和元数据（Artifact `modelradar-windows-x64-nsis-installer-unsigned`）。
 - [ ] 正式发布按策略完成 Authenticode 签名和时间戳验证。
 - [ ] 签名失败或校验值不一致时阻断 Stable 发布。
 

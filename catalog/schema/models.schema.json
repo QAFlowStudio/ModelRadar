@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qaflowstudio.github.io/ModelRadar/catalog/schema/models.schema.json",
+  "title": "ModelRadar public model catalog",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["model_id", "name", "provider_id", "description", "capabilities", "context_window", "input_modalities", "output_modalities", "lifecycle_status", "updated_at"],
+    "properties": {
+      "model_id": { "$ref": "definitions.json#/$defs/stableId" },
+      "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+      "provider_id": { "$ref": "definitions.json#/$defs/stableId" },
+      "description": { "type": ["string", "null"] },
+      "capabilities": {
+        "type": "array",
+        "items": { "$ref": "definitions.json#/$defs/capability" }
+      },
+      "context_window": { "type": ["integer", "null"], "minimum": 1 },
+      "input_modalities": { "type": "array", "items": { "type": "string", "enum": ["text", "image", "audio", "video", "unknown"] } },
+      "output_modalities": { "type": "array", "items": { "type": "string", "enum": ["text", "image", "audio", "video", "unknown"] } },
+      "lifecycle_status": { "$ref": "definitions.json#/$defs/modelLifecycleStatus" },
+      "updated_at": { "$ref": "definitions.json#/$defs/timestamp" }
+    }
+  }
+}

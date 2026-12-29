@@ -5,12 +5,18 @@ on:
     branches: [main]
     paths:
       - "apps/desktop/**"
+      - "scripts/**"
+      - "docs/**"
       - ".github/workflows/desktop-windows.yml"
+      - ".github/workflows/validate.yml"
   push:
     branches: [main]
     paths:
       - "apps/desktop/**"
+      - "scripts/**"
+      - "docs/**"
       - ".github/workflows/desktop-windows.yml"
+      - ".github/workflows/validate.yml"
   workflow_dispatch:
 
 permissions:
@@ -22,39 +28,66 @@ concurrency:
 
 jobs:
   windows-build:
+    name: Windows x64 quality gates and NSIS installer build
     runs-on: windows-latest
+    timeout-minutes: 40
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
 
       - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           targets: x86_64-pc-windows-msvc
-          components: rustfmt
+          components: rustfmt, clippy
 
-      - name: Install frontend dependencies
+      - name: Install frontend dependencies from lockfile
         working-directory: apps/desktop
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Build frontend
         working-directory: apps/desktop
         run: npm run build
 
-      - name: Check Rust formatting
-        run: cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml --all -- --check
-
-      - name: Test Rust application
-        run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml --target x86_64-pc-windows-msvc
-
-      - name: Check Rust application
-        run: cargo check --manifest-path apps/desktop/src-tauri/Cargo.toml --target x86_64-pc-windows-msvc
-
-      - name: Build desktop executable (without installer bundling)
+      - name: Test frontend
         working-directory: apps/desktop
-        run: npm run tauri -- build --no-bundle
+        run: npm test
+
+      - name: Check Rust formatting
+        run: cargo fmt --all -- --check
+
+      - name: Test Rust workspace
+        run: cargo test --locked --workspace --target x86_64-pc-windows-msvc
+
+      - name: Check Rust workspace
+        run: cargo check --locked --workspace --target x86_64-pc-windows-msvc
+
+      - name: Build Windows NSIS installer
+        working-directory: apps/desktop
+        run: npm run tauri -- build
+
+      - name: Generate installer SHA-256 checksum
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem "target/release/bundle/nsis/*.exe" | Select-Object -First 1
+          if (-not $installer) { throw "NSIS installer was not produced" }
+          $hash = (Get-FileHash -Algorithm SHA256 -Path $installer.FullName).Hash.ToLowerInvariant()
+          "$hash  $($installer.Name)" | Set-Content -Path "installer.sha256" -Encoding utf8
+          Get-Content "installer.sha256"
+
+      - name: Upload Windows NSIS installer and checksum (unsigned build)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: modelradar-windows-x64-nsis-installer-unsigned
+          path: |
+            target/release/bundle/nsis/*.exe
+            installer.sha256
+          if-no-files-found: error
+          retention-days: 7

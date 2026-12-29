@@ -1,0 +1,31 @@
+[
+  {
+    "access_option_id": "fixture-gpt-4o-mini-alt-api",
+    "model_id": "gpt-4o-mini",
+    "provider_id": "anthropic",
+    "access_type": "api",
+    "free_type": "free_limited",
+    "official_url": "https://www.anthropic.com/pricing",
+    "api_protocol": "openai_chat",
+    "base_url": "https://api.example.com/v1",
+    "quota": {
+      "period": "daily",
+      "requests": 100,
+      "tokens": null,
+      "rpm": null,
+      "tpm": null,
+      "reset_timezone": "UTC",
+      "notes": "Fixture demonstrating a second provider offering the same model."
+    },
+    "regions": ["US", "CN"],
+    "account_requirement": "Registered account",
+    "verification_status": "unverified",
+    "service_status": "not_checked",
+    "eligibility_status": "unknown",
+    "quota_status": "unknown",
+    "last_verified_at": null,
+    "evidence_ids": [],
+    "confidence": 0.5,
+    "updated_at": "2026-12-27T00:00:00Z"
+  }
+]

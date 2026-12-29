@@ -4,7 +4,7 @@
 
 ## 1. Product and architecture boundaries
 
-ModelRadar is a Windows desktop application for discovering, evaluating, organizing, and using AI model access options. The architecture prioritizes traceable evidence, accurate access classifications, user-controlled credentials, and a small single-user local application.
+ModelRadar is a **standalone single-user Windows desktop application** for discovering, evaluating, organizing, and using AI model access options. It does not depend on a ModelRadar-operated remote business server, cloud database, account service, or model proxy. Application logic and user data remain local. Internet requests are made directly from the user's device to configured model providers or to static public catalog/source URLs. The architecture prioritizes traceable evidence, accurate access classifications, user-controlled credentials, and a small local application.
 
 The selected V0.1 stack is:
 
@@ -13,7 +13,7 @@ The selected V0.1 stack is:
 - Application backend: Rust.
 - Local persistence: SQLite, accessed only by Rust.
 - Provider credentials: Windows Credential Manager for the initial Windows release.
-- Public catalog updates: versioned data delivered over HTTPS and cached locally.
+- Public catalog updates: static versioned files (Manifest and catalog data) delivered over HTTPS and cached locally; no remote business API or user-data upload is required.
 
 Python/FastAPI, PostgreSQL, Docker, hosted multi-user services, and distributed job queues are not part of the V0.1 implementation direction.
 
@@ -25,7 +25,7 @@ React is responsible for presentation, navigation, user input, and view state. I
 
 ### Tauri IPC and Rust application services
 
-Tauri IPC is the only supported bridge from the frontend to privileged local operations. Rust application services own:
+Tauri IPC is the only supported bridge from the frontend to privileged local operations. Rust application services running inside the desktop process own:
 
 - Catalog queries and local persistence.
 - Catalog manifest retrieval, validation, and transactional updates.
@@ -54,14 +54,22 @@ V0.1 begins with explicitly selected provider protocols. Compatibility must be d
 1. The UI requests catalog data through typed Tauri commands.
 2. Rust reads the latest valid local catalog snapshot from SQLite.
 3. The user may request an online catalog update.
-4. Rust downloads a versioned manifest over HTTPS, validates its schema and integrity, and applies the update transactionally.
+4. Rust downloads a static versioned Manifest and data files over HTTPS from a configured static distribution location, validates schema and integrity, and applies the update transactionally. The distribution location does not receive user-specific data.
 5. The UI displays provider, model, access option, evidence, region, eligibility, quota, and freshness as separate facts.
 6. When the user configures a provider, Rust stores its secret in the OS credential store.
-7. A connection test or model request occurs only as a user-initiated action, through the shared Model Runtime and a provider adapter.
+7. A connection test or model request occurs only as a user-initiated action. Rust connects directly from the user's device to the configured provider through the shared Model Runtime and adapter; no ModelRadar proxy is involved.
 
 A failed download must not destroy the last known-good local catalog. Unknown, stale, disputed, or unsupported information must never be silently promoted to verified free API access.
 
-## 4. V0.2 Local Model Gateway boundary
+## 4. Offline behavior and network boundaries
+
+- The application must start without internet access.
+- Catalog browsing, search, filtering, local favorites, notes, and preferences use local data and remain available offline.
+- Catalog refresh, official source navigation, provider connection tests, and model calls require internet access and must show actionable network errors when unavailable.
+- The app must not require a remote health-check endpoint, login endpoint, telemetry endpoint, or application configuration service to start.
+- Any optional diagnostics/telemetry must be disabled by default, disclose exactly what is sent, and require explicit user consent; no prompt, credential, or personal catalog data may be sent.
+
+## 5. V0.2 Local Model Gateway boundary
 
 The Gateway is explicitly out of scope for V0.1. V0.2 may add a local HTTP entry point for compatible external Agent clients.
 
@@ -69,7 +77,7 @@ The initial security boundary is loopback-only binding (127.0.0.1) plus a locall
 
 The Gateway must reuse the V0.1 Model Runtime, Provider Adapters, and Credential Manager. Client compatibility must be tested independently for each supported protocol and client.
 
-## 5. Trust and safety rules
+## 6. Trust and safety rules
 
 - Keep free API, free web, trial, local open-weight, and unknown access types distinct.
 - Record evidence URL, source type, checked time, region, and claim.
@@ -80,7 +88,7 @@ The Gateway must reuse the V0.1 Model Runtime, Provider Adapters, and Credential
 - Redact credentials from logs, traces, errors, and support bundles.
 - Do not retain prompts or responses by default.
 
-## 6. Reliability and testing boundaries
+## 7. Reliability and testing boundaries
 
 The implementation should be divided into testable Rust domain and application modules. Minimum automated coverage should include:
 
@@ -93,7 +101,7 @@ The implementation should be divided into testable Rust domain and application m
 
 Windows CI compilation is necessary but is not a substitute for running the application on Windows and verifying IPC, credential storage, and real provider interactions.
 
-## 7. Architecture decisions deferred
+## 8. Architecture decisions deferred
 
 The following are intentionally deferred until evidence or product requirements justify them:
 

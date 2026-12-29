@@ -34,7 +34,7 @@ A model may have multiple access routes with different terms. A free web interfa
 
 ## Technology
 
-The planned technology is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. SQLite access and credential handling are owned by the Rust backend. Windows Credential Manager is the planned storage location for provider secrets. These are implementation plans, not claims that the corresponding features are already available. Client compatibility will be claimed only after integration testing.
+The technology stack is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. SQLite access, credential handling, catalog validation and provider HTTP calls are owned by the Rust backend. Provider secrets are handled through Windows Credential Manager via Rust FFI (implemented in code; real Windows behavior still pending verification). Client compatibility will be claimed only after integration testing.
 
 ## Product principles
 
@@ -48,7 +48,7 @@ The planned technology is Tauri 2, React, TypeScript, Vite, Rust, and SQLite. SQ
 
 ## Repository status
 
-The project is in its engineering foundation stage. The Windows desktop shell is being established. The model catalog, provider adapters, credential management, and Local Model Gateway are not yet available.
+The project is implementing V1.0 in stage order. The Windows desktop includes a local SQLite-backed resource catalog with evidence, bilingual catalog UI, static public catalog verification/sync, a personal favorites/notes library, provider configuration with Windows Credential Manager storage, an OpenAI Chat Completions compatible runtime with streaming and cancellation, and an unsigned NSIS installer produced by Windows CI. CI passes frontend and Rust test suites and generates an installer with SHA-256 checksum. Real Windows credential behavior, clean-machine installation/upgrade/uninstall, real provider integration and installer signing remain unverified; no signed release or Local Model Gateway is available yet. See [docs/roadmap.md](docs/roadmap.md) for actual stage status.
 
 The public project website is published through GitHub Pages:
 
@@ -57,8 +57,12 @@ The public project website is published through GitHub Pages:
 - [Architecture](docs/architecture.md)
 - [Technical design](docs/technical-design-v0.1.md)
 - [Roadmap](docs/roadmap.md)
+- [Development plan](docs/development-plan.md)
 - [Windows release checklist](docs/windows-release-checklist.md)
 - [Development setup](docs/development.md)
+- [Installation, upgrade and uninstall](docs/installation.md)
+- [User guide](docs/user-guide.md)
+- [Known issues](docs/known-issues.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 - [GitHub Issues](https://github.com/QAFlowStudio/ModelRadar/issues)

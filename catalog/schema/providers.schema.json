@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qaflowstudio.github.io/ModelRadar/catalog/schema/providers.schema.json",
+  "title": "ModelRadar public provider catalog",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["provider_id", "name", "official_url", "docs_url", "pricing_url", "status", "updated_at"],
+    "properties": {
+      "provider_id": { "$ref": "definitions.json#/$defs/stableId" },
+      "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+      "official_url": { "$ref": "definitions.json#/$defs/httpsUrl" },
+      "docs_url": { "$ref": "definitions.json#/$defs/nullableHttpsUrl" },
+      "pricing_url": { "$ref": "definitions.json#/$defs/nullableHttpsUrl" },
+      "status": { "$ref": "definitions.json#/$defs/providerStatus" },
+      "updated_at": { "$ref": "definitions.json#/$defs/timestamp" }
+    }
+  }
+}

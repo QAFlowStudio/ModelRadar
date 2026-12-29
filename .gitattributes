@@ -1,5 +1,9 @@
 * text=auto
 
+# Catalog files are hashed byte-for-byte; keep LF on every platform.
+catalog/*.json text eol=lf
+catalog/**/*.json text eol=lf
+
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf

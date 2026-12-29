@@ -1,0 +1,32 @@
+{
+  "catalog_version": 1,
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-27T00:00:00Z",
+  "files": [
+    {
+      "path": "providers.json",
+      "sha256": "8a2b674f801ebf309eeed511726510721fe80ae6e9903ac79290a5b388b4ae0d",
+      "size_bytes": 856
+    },
+    {
+      "path": "models.json",
+      "sha256": "2a1b22ce0e191e01820253b12b5701ce281a3306c1a0354506d4404add586c70",
+      "size_bytes": 1008
+    },
+    {
+      "path": "access-options.json",
+      "sha256": "422cdf77742358b4aca6750658f73154fef7a528b479b8f661d2a896e1920762",
+      "size_bytes": 2756
+    },
+    {
+      "path": "evidence.json",
+      "sha256": "e704273a252efd3d1900180c23a1162a9c198b083f6e886e647f7733a9bfbd65",
+      "size_bytes": 2892
+    },
+    {
+      "path": "changelog.json",
+      "sha256": "d7b4195f5e288e3e1b63e44665ba50391e60bd3423e51c948e91c25f70749d8a",
+      "size_bytes": 241
+    }
+  ]
+}

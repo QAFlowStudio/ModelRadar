@@ -1,0 +1,38 @@
+[
+  {
+    "model_id": "gpt-4o-mini",
+    "name": "gpt-4o-mini",
+    "provider_id": "openai",
+    "description": null,
+    "capabilities": ["chat"],
+    "context_window": null,
+    "input_modalities": ["text"],
+    "output_modalities": ["text"],
+    "lifecycle_status": "unknown",
+    "updated_at": "2026-12-27T00:00:00Z"
+  },
+  {
+    "model_id": "claude-3-5-haiku",
+    "name": "Claude 3.5 Haiku",
+    "provider_id": "anthropic",
+    "description": null,
+    "capabilities": ["chat"],
+    "context_window": null,
+    "input_modalities": ["text"],
+    "output_modalities": ["text"],
+    "lifecycle_status": "unknown",
+    "updated_at": "2026-12-27T00:00:00Z"
+  },
+  {
+    "model_id": "gemini-2-0-flash",
+    "name": "Gemini 2.0 Flash",
+    "provider_id": "google-ai-studio",
+    "description": null,
+    "capabilities": ["chat"],
+    "context_window": null,
+    "input_modalities": ["text"],
+    "output_modalities": ["text"],
+    "lifecycle_status": "unknown",
+    "updated_at": "2026-12-27T00:00:00Z"
+  }
+]

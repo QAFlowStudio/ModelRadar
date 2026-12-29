@@ -2,40 +2,225 @@
   "app": {
     "title": "ModelRadar Desktop",
     "home": "ModelRadar home",
-    "version": "DESKTOP · V0.1 FOUNDATION"
+    "version": "LOCAL DESKTOP · V0.1",
+    "nav": {
+      "catalog": "Catalog",
+      "favorites": "Favorites",
+      "sync": "Sync",
+      "providers": "Providers",
+      "chat": "Chat"
+    }
   },
   "language": {
     "switchLabel": "Switch interface language"
-  },
-  "hero": {
-    "eyebrow": "MODEL ACCESS, MADE CLEAR",
-    "titleLine1": "Find the right model.",
-    "titleLine2": "Know what’s really free.",
-    "description": "Discover AI model access options, understand their limits, and manage your own provider connections from one Windows desktop app."
   },
   "runtime": {
     "checking": "Checking desktop runtime…",
     "connected": "Desktop runtime connected",
     "preview": "Preview mode — launch through the Tauri desktop shell for native IPC"
   },
-  "features": {
-    "ariaLabel": "Product foundations",
-    "discover": {
-      "title": "Discover",
-      "description": "Browse API, web, trial, and local model access options in one catalog."
+  "hero": {
+    "eyebrow": "MODEL ACCESS, MADE CLEAR",
+    "titleLine1": "Find the right model.",
+    "titleLine2": "Know what’s really free.",
+    "description": "Browse a traceable local catalog of model access options, understand limits and evidence freshness, and keep your personal library on this device."
+  },
+  "catalog": {
+    "title": "Resource catalog",
+    "subtitle": "Data returned by the local Rust backend. No product claims are hardcoded in the UI.",
+    "searchPlaceholder": "Search model or provider",
+    "resultsCount": "{{count}} access option(s)",
+    "loading": "Loading catalog…",
+    "empty": "No access options match the current filters.",
+    "error": "Unable to read the local catalog: {{message}}",
+    "filters": {
+      "provider": "Provider",
+      "freeType": "Free category",
+      "region": "Region",
+      "capability": "Capability",
+      "verificationStatus": "Verification",
+      "all": "All",
+      "reset": "Reset filters"
     },
-    "verify": {
-      "title": "Verify",
-      "description": "See source evidence, eligibility notes, limits, and last-checked dates."
+    "warnings": {
+      "unverified": "Not verified",
+      "stale": "Evidence may be stale",
+      "disputed": "Conflicting evidence",
+      "noEvidence": "No verified evidence yet",
+      "notFreeApi": "Not confirmed as a free API"
     },
-    "switch": {
-      "title": "Switch",
-      "description": "Configure your own provider and choose a model when you need it."
+    "freeType": {
+      "free_tier": "Ongoing free allowance",
+      "free_limited": "Limited free allowance",
+      "trial": "Trial credits",
+      "local_open_model": "Local open-weight model",
+      "free_web_only": "Free on the web only",
+      "unknown": "Unknown / to be verified"
     },
-    "status": "FOUNDATION IN PROGRESS"
+    "accessType": {
+      "api": "API",
+      "web": "Web",
+      "local_runtime": "Local runtime",
+      "desktop_app": "Desktop app",
+      "third_party_hosted_api": "Third-party hosted API"
+    },
+    "verificationStatus": {
+      "verified": "Verified",
+      "provider_stated": "Provider stated",
+      "unverified": "Unverified",
+      "stale": "Stale",
+      "disputed": "Conflicting"
+    },
+    "serviceStatus": {
+      "available": "Available",
+      "degraded": "Degraded",
+      "unavailable": "Unavailable",
+      "not_checked": "Not checked",
+      "unknown": "Unknown"
+    },
+    "eligibilityStatus": {
+      "eligible": "Eligible",
+      "ineligible": "Ineligible",
+      "conditional": "Conditional",
+      "unknown": "Unknown"
+    },
+    "quotaStatus": {
+      "available": "Available",
+      "near_limit": "Near limit",
+      "exhausted": "Exhausted",
+      "unknown": "Unknown"
+    },
+    "capability": {
+      "chat": "Chat",
+      "tool_calling": "Tool calling",
+      "json_mode": "JSON mode",
+      "image_input": "Image input",
+      "audio_input": "Audio input",
+      "audio_output": "Audio output",
+      "embeddings": "Embeddings",
+      "code": "Code",
+      "reasoning": "Reasoning"
+    },
+    "detail": {
+      "title": "Access option detail",
+      "selectPrompt": "Select an access option to inspect its evidence and limits.",
+      "providers": "Providers",
+      "accessOptions": "Access options",
+      "evidence": "Evidence records",
+      "quota": "Quota",
+      "regions": "Regions",
+      "unknownRegions": "Unknown (empty region list)",
+      "accountRequirement": "Account requirement",
+      "apiProtocol": "API protocol",
+      "baseUrl": "Public base URL",
+      "lastVerified": "Last verified",
+      "checkedAt": "Checked at",
+      "source": "Source",
+      "claim": "Claim",
+      "officialLink": "Official link",
+      "none": "None recorded",
+      "unknown": "Unknown",
+      "favoriteAdd": "Add to favorites",
+      "favoriteRemove": "Remove favorite",
+      "noteLabel": "Personal note",
+      "noteSave": "Save note",
+      "noteSaved": "Note saved locally",
+      "tagsLabel": "Personal tags (comma separated)",
+      "tagsSave": "Save tags",
+      "libraryError": "Unable to save personal library item: {{message}}"
+    }
+  },
+  "sync": {
+    "title": "Public catalog sync",
+    "now": "Sync now",
+    "syncing": "Checking manifest and files…",
+    "success": "Catalog version {{version}} verified and active.",
+    "failed": "Sync failed; previous catalog kept. {{message}}",
+    "version": "Catalog version",
+    "lastSuccess": "Last successful sync",
+    "never": "Bundled local seed (no online sync yet)",
+    "source": "Static catalog source",
+    "offlineHint": "Offline browsing uses the last verified local catalog."
+  },
+  "favorites": {
+    "title": "Personal favorites",
+    "empty": "No favorites yet. Add a model from the catalog.",
+    "viewDetail": "View detail",
+    "note": "Note",
+    "tags": "Tags"
+  },
+  "providers": {
+    "title": "Provider connections",
+    "subtitle": "API keys are stored only in Windows Credential Manager; SQLite keeps a reference, never the secret.",
+    "formTitle": "Add a provider connection",
+    "providerId": "Catalog provider ID",
+    "displayName": "Display name",
+    "baseUrl": "Base URL",
+    "protocol": "API protocol",
+    "allowLocalHttp": "Allow localhost HTTP (local model only)",
+    "apiKey": "API key (entered once, never echoed)",
+    "enabled": "Enabled",
+    "save": "Save connection",
+    "saved": "Connection saved. API key stored in Windows Credential Manager.",
+    "delete": "Delete",
+    "test": "Test connection",
+    "testing": "Testing…",
+    "credentialConfigured": "Credential configured",
+    "credentialMissing": "Credential missing",
+    "costWarning": "A connection test contacts the provider directly from this device. It normally lists models rather than generating text; check your provider's pricing before testing.",
+    "testStatus": {
+      "connected": "Connected",
+      "authentication_failed": "Authentication failed — check the API key",
+      "forbidden": "Access forbidden by provider",
+      "not_found": "Endpoint or model not found",
+      "rate_limited": "Rate limited; no automatic retry",
+      "server_error": "Provider server error",
+      "timeout": "Connection timed out",
+      "network_error": "Network unavailable"
+    },
+    "validation": {
+      "invalid_url": "Enter a valid absolute URL.",
+      "https_required": "HTTPS is required; HTTP only for explicitly authorized localhost models.",
+      "unsafe_url": "Do not embed credentials, query strings or fragments in the Base URL.",
+      "blocked_host": "Private, loopback, link-local and metadata hosts are blocked."
+    },
+    "empty": "No provider connections configured yet.",
+    "error": "Provider operation failed: {{message}}"
+  },
+  "chat": {
+    "title": "Model conversation",
+    "subtitle": "Manual model selection only. No automatic routing or failover.",
+    "config": "Provider connection",
+    "modelId": "Model ID",
+    "prompt": "Message",
+    "send": "Send",
+    "cancel": "Cancel",
+    "switchNotice": "Switching models keeps the visible conversation context locally; it is not automatically replayed to the new provider.",
+    "setActive": "Set as active model",
+    "activeSaved": "Active model updated.",
+    "noConfig": "Add a provider connection first.",
+    "placeholder": "Type a message…",
+    "status": {
+      "idle": "Ready",
+      "streaming": "Streaming…",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "failed": "Failed"
+    },
+    "errors": {
+      "authentication": "Provider rejected the API key or authentication header.",
+      "forbidden": "Provider denied access to this model or account.",
+      "rate_limited": "Provider rate limit reached; no automatic retry was performed.",
+      "server": "Provider server returned an error; no automatic model switch was performed.",
+      "timeout": "Provider request timed out.",
+      "network": "Unable to reach the provider endpoint.",
+      "credential_unavailable": "Stored credential is unavailable; re-enter the API key.",
+      "cancelled": "Request cancelled by user.",
+      "invalid_config": "Provider configuration or response is invalid."
+    }
   },
   "footer": {
-    "tagline": "ModelRadar · Personal-first model access manager",
-    "status": "V0.1 is the desktop foundation. Catalog and provider features are not implemented yet."
+    "tagline": "ModelRadar · Local-first model access manager",
+    "status": "V1.0 implementation in progress: catalog, personal library, credential management and OpenAI Chat Completions adapter."
   }
 }

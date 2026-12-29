@@ -1,0 +1,13 @@
+[package]
+name = "modelradar-domain"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+url = "2"
+
+[dev-dependencies]
+serde_json.workspace = true
